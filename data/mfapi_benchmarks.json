@@ -1,0 +1,843 @@
+{
+  "fetched_at_utc": "2026-12-18T06:00:45Z",
+  "source": "AMFI NAVAll.txt scheme codes + https://api.mfapi.in historical NAV series",
+  "funds": {
+    "Parag Parikh Flexi Cap": {
+      "canonical": "Parag Parikh Flexi Cap",
+      "category": "flexi_multi",
+      "direct": {
+        "scheme_code": 122639,
+        "scheme_name": "Parag Parikh Flexi Cap Fund - Direct Plan - Growth",
+        "scheme_category": "Equity Scheme - Flexi Cap Fund",
+        "latest_date": "2026-12-16",
+        "latest_nav": 95.8963,
+        "ret_1y": 1.55,
+        "cagr_3y": 11.27,
+        "cagr_5y": 12.39,
+        "max_dd_3y": -10.98,
+        "max_dd_peak_date": "2025-10-27",
+        "max_dd_trough_date": "2026-03-30"
+      },
+      "regular": {
+        "scheme_code": 122640,
+        "scheme_name": "Parag Parikh Flexi Cap Fund - Regular Plan - Growth",
+        "scheme_category": "Equity Scheme - Flexi Cap Fund",
+        "latest_date": "2026-12-16",
+        "latest_nav": 87.2238,
+        "ret_1y": 0.93,
+        "cagr_3y": 10.53,
+        "cagr_5y": 11.54,
+        "max_dd_3y": -11.22,
+        "max_dd_peak_date": "2025-10-27",
+        "max_dd_trough_date": "2026-03-30"
+      },
+      "direct_vs_regular_spread_pct": 0.74
+    },
+    "Bandhan Small Cap": {
+      "canonical": "Bandhan Small Cap",
+      "category": "small_cap",
+      "direct": {
+        "scheme_code": 147946,
+        "scheme_name": "BANDHAN Small Cap Fund - Direct Plan - Growth",
+        "scheme_category": "Equity Scheme - Small Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 56.701,
+        "ret_1y": 12.8,
+        "cagr_3y": 17.95,
+        "cagr_5y": 20.26,
+        "max_dd_3y": -22.78,
+        "max_dd_peak_date": "2024-12-11",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "regular": {
+        "scheme_code": 147944,
+        "scheme_name": "BANDHAN Small Cap Fund - Regular Plan - Growth",
+        "scheme_category": "Equity Scheme - Small Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 51.105,
+        "ret_1y": 11.5,
+        "cagr_3y": 16.45,
+        "cagr_5y": 18.6,
+        "max_dd_3y": -23.0,
+        "max_dd_peak_date": "2024-12-11",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "direct_vs_regular_spread_pct": 1.5
+    },
+    "HDFC Flexi Cap": {
+      "canonical": "HDFC Flexi Cap",
+      "category": "flexi_multi",
+      "direct": {
+        "scheme_code": 118955,
+        "scheme_name": "HDFC Flexi Cap Fund - Direct Plan - Growth Option",
+        "scheme_category": "Equity Scheme - Flexi Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 2465.44,
+        "ret_1y": 9.75,
+        "cagr_3y": 15.23,
+        "cagr_5y": 19.15,
+        "max_dd_3y": -13.32,
+        "max_dd_peak_date": "2026-01-06",
+        "max_dd_trough_date": "2026-03-31"
+      },
+      "regular": {
+        "scheme_code": 101762,
+        "scheme_name": "HDFC Flexi Cap Fund - Regular Plan - Growth Option",
+        "scheme_category": "Equity Scheme - Flexi Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 2234.806,
+        "ret_1y": 9.06,
+        "cagr_3y": 14.49,
+        "cagr_5y": 18.37,
+        "max_dd_3y": -13.45,
+        "max_dd_peak_date": "2026-01-06",
+        "max_dd_trough_date": "2026-03-31"
+      },
+      "direct_vs_regular_spread_pct": 0.74
+    },
+    "Motilal Oswal Midcap": {
+      "canonical": "Motilal Oswal Midcap",
+      "category": "mid_cap",
+      "direct": {
+        "scheme_code": 127042,
+        "scheme_name": "Motilal Oswal Midcap Fund",
+        "scheme_category": "Equity Scheme - Mid Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 122.0441,
+        "ret_1y": 6.99,
+        "cagr_3y": 14.78,
+        "cagr_5y": 20.14,
+        "max_dd_3y": -28.86,
+        "max_dd_peak_date": "2024-12-16",
+        "max_dd_trough_date": "2026-03-31"
+      },
+      "regular": {
+        "scheme_code": 127039,
+        "scheme_name": "Motilal Oswal Midcap Fund",
+        "scheme_category": "Equity Scheme - Mid Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 105.3813,
+        "ret_1y": 6.19,
+        "cagr_3y": 13.74,
+        "cagr_5y": 18.95,
+        "max_dd_3y": -29.64,
+        "max_dd_peak_date": "2024-12-16",
+        "max_dd_trough_date": "2026-03-31"
+      },
+      "direct_vs_regular_spread_pct": 1.04
+    },
+    "Nippon India Small Cap": {
+      "canonical": "Nippon India Small Cap",
+      "category": "small_cap",
+      "direct": {
+        "scheme_code": 118778,
+        "scheme_name": "Nippon India Small Cap Fund - Direct Plan - Growth Option",
+        "scheme_category": "Equity Scheme - Small Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 206.4556,
+        "ret_1y": 12.02,
+        "cagr_3y": 10.87,
+        "cagr_5y": 17.83,
+        "max_dd_3y": -24.21,
+        "max_dd_peak_date": "2024-09-24",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "regular": {
+        "scheme_code": 113177,
+        "scheme_name": "Nippon India Small Cap Fund - Regular Plan - Growth Option",
+        "scheme_category": "Equity Scheme - Small Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 182.3494,
+        "ret_1y": 11.22,
+        "cagr_3y": 10.04,
+        "cagr_5y": 16.89,
+        "max_dd_3y": -24.46,
+        "max_dd_peak_date": "2024-09-24",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "direct_vs_regular_spread_pct": 0.83
+    },
+    "UTI Nifty 50 Index": {
+      "canonical": "UTI Nifty 50 Index",
+      "category": "large_index",
+      "direct": {
+        "scheme_code": 120716,
+        "scheme_name": "UTI Nifty 50 Index Fund - Direct Plan - Growth",
+        "scheme_category": "Other Scheme - Index Funds",
+        "latest_date": "2026-12-17",
+        "latest_nav": 180.7624,
+        "ret_1y": 0.2,
+        "cagr_3y": 7.2,
+        "cagr_5y": 9.63,
+        "max_dd_3y": -15.51,
+        "max_dd_peak_date": "2024-09-26",
+        "max_dd_trough_date": "2025-03-04"
+      },
+      "regular": {
+        "scheme_code": 100822,
+        "scheme_name": "UTI Nifty 50 Index Fund - Regular Plan - Growth",
+        "scheme_category": "Other Scheme - Index Funds",
+        "latest_date": "2026-12-17",
+        "latest_nav": 177.9651,
+        "ret_1y": 0.09,
+        "cagr_3y": 7.08,
+        "cagr_5y": 9.5,
+        "max_dd_3y": -15.53,
+        "max_dd_peak_date": "2024-09-26",
+        "max_dd_trough_date": "2025-03-04"
+      },
+      "direct_vs_regular_spread_pct": 0.12
+    },
+    "HDFC Mid-Cap Opportunities": {
+      "canonical": "HDFC Mid-Cap Opportunities",
+      "category": "mid_cap",
+      "direct": {
+        "scheme_code": 118989,
+        "scheme_name": "HDFC Mid Cap Fund - Direct Plan - Growth Option",
+        "scheme_category": "Equity Scheme - Mid Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 234.303,
+        "ret_1y": 5.54,
+        "cagr_3y": 13.38,
+        "cagr_5y": 19.54,
+        "max_dd_3y": -16.76,
+        "max_dd_peak_date": "2024-12-16",
+        "max_dd_trough_date": "2025-03-04"
+      },
+      "regular": {
+        "scheme_code": 105758,
+        "scheme_name": "HDFC Mid Cap Fund - Regular Plan - Growth Option",
+        "scheme_category": "Equity Scheme - Mid Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 210.966,
+        "ret_1y": 4.93,
+        "cagr_3y": 12.68,
+        "cagr_5y": 18.76,
+        "max_dd_3y": -16.94,
+        "max_dd_peak_date": "2024-09-24",
+        "max_dd_trough_date": "2025-03-04"
+      },
+      "direct_vs_regular_spread_pct": 0.7
+    },
+    "Invesco India Smallcap": {
+      "canonical": "Invesco India Smallcap",
+      "category": "small_cap",
+      "direct": {
+        "scheme_code": 145137,
+        "scheme_name": "Invesco India Small Cap Fund - Direct Plan - Growth",
+        "scheme_category": "Equity Schemes - Small Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 59.5,
+        "ret_1y": 29.26,
+        "cagr_3y": 21.05,
+        "cagr_5y": 21.82,
+        "max_dd_3y": -23.41,
+        "max_dd_peak_date": "2024-12-16",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "regular": {
+        "scheme_code": 145139,
+        "scheme_name": "Invesco India Small Cap Fund - Regular Plan - Growth",
+        "scheme_category": "Equity Schemes - Small Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 52.75,
+        "ret_1y": 27.66,
+        "cagr_3y": 19.44,
+        "cagr_5y": 20.13,
+        "max_dd_3y": -23.63,
+        "max_dd_peak_date": "2024-12-16",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "direct_vs_regular_spread_pct": 1.61
+    },
+    "Invesco India Midcap": {
+      "canonical": "Invesco India Midcap",
+      "category": "mid_cap",
+      "direct": {
+        "scheme_code": 120403,
+        "scheme_name": "Invesco India Mid Cap Fund - Direct Plan - Growth",
+        "scheme_category": "Equity Schemes - Mid Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 261.19,
+        "ret_1y": 18.99,
+        "cagr_3y": 22.99,
+        "cagr_5y": 21.21,
+        "max_dd_3y": -20.07,
+        "max_dd_peak_date": "2024-12-16",
+        "max_dd_trough_date": "2025-02-28"
+      },
+      "regular": {
+        "scheme_code": 105503,
+        "scheme_name": "Invesco India Mid Cap Fund - Regular Plan - Growth",
+        "scheme_category": "Equity Schemes - Mid Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 213.81,
+        "ret_1y": 17.65,
+        "cagr_3y": 21.53,
+        "cagr_5y": 19.68,
+        "max_dd_3y": -20.27,
+        "max_dd_peak_date": "2024-12-16",
+        "max_dd_trough_date": "2025-02-28"
+      },
+      "direct_vs_regular_spread_pct": 1.46
+    },
+    "Edelweiss Mid Cap": {
+      "canonical": "Edelweiss Mid Cap",
+      "category": "mid_cap",
+      "direct": {
+        "scheme_code": 140228,
+        "scheme_name": "Edelweiss Mid Cap Fund - Direct Plan - Growth",
+        "scheme_category": "Equity Scheme - Mid Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 128.646,
+        "ret_1y": 7.03,
+        "cagr_3y": 15.92,
+        "cagr_5y": 18.34,
+        "max_dd_3y": -20.06,
+        "max_dd_peak_date": "2024-12-16",
+        "max_dd_trough_date": "2025-02-28"
+      },
+      "regular": {
+        "scheme_code": 140225,
+        "scheme_name": "Edelweiss Mid Cap Fund - Regular Plan - Growth",
+        "scheme_category": "Equity Scheme - Mid Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 108.301,
+        "ret_1y": 5.76,
+        "cagr_3y": 14.44,
+        "cagr_5y": 16.72,
+        "max_dd_3y": -20.28,
+        "max_dd_peak_date": "2024-12-16",
+        "max_dd_trough_date": "2025-02-28"
+      },
+      "direct_vs_regular_spread_pct": 1.48
+    },
+    "ICICI Prudential Bluechip / Large Cap": {
+      "canonical": "ICICI Prudential Bluechip / Large Cap",
+      "category": "large_index",
+      "direct": {
+        "scheme_code": 120586,
+        "scheme_name": "ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund) - Direct Plan - Growth",
+        "scheme_category": "Equity Scheme - Large Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 126.23,
+        "ret_1y": 0.22,
+        "cagr_3y": 9.86,
+        "cagr_5y": 12.97,
+        "max_dd_3y": -15.39,
+        "max_dd_peak_date": "2024-09-26",
+        "max_dd_trough_date": "2025-03-04"
+      },
+      "regular": {
+        "scheme_code": 108466,
+        "scheme_name": "ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund) - Regular Plan - Growth",
+        "scheme_category": "Equity Scheme - Large Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 114.1,
+        "ret_1y": -0.28,
+        "cagr_3y": 9.25,
+        "cagr_5y": 12.33,
+        "max_dd_3y": -15.61,
+        "max_dd_peak_date": "2024-09-26",
+        "max_dd_trough_date": "2025-03-04"
+      },
+      "direct_vs_regular_spread_pct": 0.61
+    },
+    "Quant Small Cap": {
+      "canonical": "Quant Small Cap",
+      "category": "small_cap",
+      "direct": {
+        "scheme_code": 120828,
+        "scheme_name": "Quant Small Cap Fund - Direct Plan - Growth Option",
+        "scheme_category": "Equity Scheme - Small Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 309.4961,
+        "ret_1y": 13.84,
+        "cagr_3y": 11.57,
+        "cagr_5y": 18.25,
+        "max_dd_3y": -24.42,
+        "max_dd_peak_date": "2024-09-27",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "regular": {
+        "scheme_code": 100177,
+        "scheme_name": "Quant Small Cap Fund - Regular Plan - Growth Option",
+        "scheme_category": "Equity Scheme - Small Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 281.5142,
+        "ret_1y": 12.9,
+        "cagr_3y": 10.58,
+        "cagr_5y": 16.99,
+        "max_dd_3y": -24.73,
+        "max_dd_peak_date": "2024-09-27",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "direct_vs_regular_spread_pct": 0.99
+    },
+    "SBI Gold Fund / ETF": {
+      "canonical": "SBI Gold Fund / ETF",
+      "category": "gold_silver",
+      "direct": {
+        "scheme_code": 119788,
+        "scheme_name": "SBI GOLD FUND - Direct Plan - Growth",
+        "scheme_category": "Other Scheme - FoF Domestic",
+        "latest_date": "2026-12-17",
+        "latest_nav": 38.0565,
+        "ret_1y": -6.17,
+        "cagr_3y": 25.32,
+        "cagr_5y": 19.71,
+        "max_dd_3y": -31.55,
+        "max_dd_peak_date": "2026-01-29",
+        "max_dd_trough_date": "2026-11-25"
+      },
+      "regular": {
+        "scheme_code": 115676,
+        "scheme_name": "SBI GOLD FUND - Regular Plan - Growth",
+        "scheme_category": "Other Scheme - FoF Domestic",
+        "latest_date": "2026-12-17",
+        "latest_nav": 36.2734,
+        "ret_1y": -6.31,
+        "cagr_3y": 25.09,
+        "cagr_5y": 19.44,
+        "max_dd_3y": -31.64,
+        "max_dd_peak_date": "2026-01-29",
+        "max_dd_trough_date": "2026-11-25"
+      },
+      "direct_vs_regular_spread_pct": 0.23
+    },
+    "ICICI Prudential Gold / Silver": {
+      "canonical": "ICICI Prudential Gold / Silver",
+      "category": "gold_silver",
+      "direct": {
+        "scheme_code": 120685,
+        "scheme_name": "ICICI Prudential Gold ETF FOF - Direct Plan - Growth",
+        "scheme_category": "Other Scheme - FoF Domestic",
+        "latest_date": "2026-12-17",
+        "latest_nav": 39.9171,
+        "ret_1y": -6.12,
+        "cagr_3y": 25.35,
+        "cagr_5y": 19.63,
+        "max_dd_3y": -32.35,
+        "max_dd_peak_date": "2026-01-29",
+        "max_dd_trough_date": "2026-11-25"
+      },
+      "regular": {
+        "scheme_code": 115833,
+        "scheme_name": "ICICI Prudential Gold ETF FOF - Regular Plan - Growth",
+        "scheme_category": "Other Scheme - FoF Domestic",
+        "latest_date": "2026-12-17",
+        "latest_nav": 38.3741,
+        "ret_1y": -6.49,
+        "cagr_3y": 24.98,
+        "cagr_5y": 19.3,
+        "max_dd_3y": -32.56,
+        "max_dd_peak_date": "2026-01-29",
+        "max_dd_trough_date": "2026-11-25"
+      },
+      "direct_vs_regular_spread_pct": 0.37
+    },
+    "Navi Nifty 50 Index": {
+      "canonical": "Navi Nifty 50 Index",
+      "category": "large_index",
+      "direct": {
+        "scheme_code": 149039,
+        "scheme_name": "Navi Nifty 50 Index Fund - Direct Plan - Growth",
+        "scheme_category": "Index Funds - Equity Funds",
+        "latest_date": "2026-12-17",
+        "latest_nav": 16.967,
+        "ret_1y": 0.31,
+        "cagr_3y": 7.26,
+        "cagr_5y": 9.67,
+        "max_dd_3y": -15.49,
+        "max_dd_peak_date": "2024-09-26",
+        "max_dd_trough_date": "2025-03-04"
+      },
+      "regular": {
+        "scheme_code": 149040,
+        "scheme_name": "Navi Nifty 50 Index Fund - Regular Plan - Growth",
+        "scheme_category": "Index Funds - Equity Funds",
+        "latest_date": "2026-12-17",
+        "latest_nav": 16.7768,
+        "ret_1y": 0.09,
+        "cagr_3y": 7.03,
+        "cagr_5y": 9.44,
+        "max_dd_3y": -15.56,
+        "max_dd_peak_date": "2024-09-26",
+        "max_dd_trough_date": "2025-03-04"
+      },
+      "direct_vs_regular_spread_pct": 0.23
+    },
+    "Motilal Oswal Nifty Midcap 150 Index": {
+      "canonical": "Motilal Oswal Nifty Midcap 150 Index",
+      "category": "mid_cap",
+      "direct": {
+        "scheme_code": 147622,
+        "scheme_name": "Motilal Oswal Nifty Midcap 150 Index Fund - Direct Plan - Growth",
+        "scheme_category": "Other Scheme - Index Funds",
+        "latest_date": "2026-12-17",
+        "latest_nav": 41.2903,
+        "ret_1y": 4.5,
+        "cagr_3y": 10.82,
+        "cagr_5y": 15.46,
+        "max_dd_3y": -21.02,
+        "max_dd_peak_date": "2024-09-24",
+        "max_dd_trough_date": "2025-02-28"
+      },
+      "regular": {
+        "scheme_code": 147621,
+        "scheme_name": "Motilal Oswal Nifty Midcap 150 Index Fund - Regular Plan - Growth",
+        "scheme_category": "Other Scheme - Index Funds",
+        "latest_date": "2026-12-17",
+        "latest_nav": 39.1422,
+        "ret_1y": 3.69,
+        "cagr_3y": 10.0,
+        "cagr_5y": 14.59,
+        "max_dd_3y": -21.25,
+        "max_dd_peak_date": "2024-09-24",
+        "max_dd_trough_date": "2025-02-28"
+      },
+      "direct_vs_regular_spread_pct": 0.82
+    },
+    "UTI Nifty Next 50 Index": {
+      "canonical": "UTI Nifty Next 50 Index",
+      "category": "large_index",
+      "direct": {
+        "scheme_code": 143341,
+        "scheme_name": "UTI - Nifty Next 50 Index Fund - Direct Plan - Growth",
+        "scheme_category": "Index Funds - Equity Funds",
+        "latest_date": "2026-12-17",
+        "latest_nav": 27.077,
+        "ret_1y": 7.6,
+        "cagr_3y": 12.23,
+        "cagr_5y": 12.53,
+        "max_dd_3y": -26.45,
+        "max_dd_peak_date": "2024-09-27",
+        "max_dd_trough_date": "2025-02-28"
+      },
+      "regular": {
+        "scheme_code": 143340,
+        "scheme_name": "UTI - Nifty Next 50 Index Fund - Regular Plan - Growth",
+        "scheme_category": "Index Funds - Equity Funds",
+        "latest_date": "2026-12-17",
+        "latest_nav": 25.9591,
+        "ret_1y": 7.12,
+        "cagr_3y": 11.73,
+        "cagr_5y": 12.03,
+        "max_dd_3y": -26.59,
+        "max_dd_peak_date": "2024-09-27",
+        "max_dd_trough_date": "2025-02-28"
+      },
+      "direct_vs_regular_spread_pct": 0.5
+    },
+    "Nippon India Large Cap": {
+      "canonical": "Nippon India Large Cap",
+      "category": "large_index",
+      "direct": {
+        "scheme_code": 118632,
+        "scheme_name": "Nippon India Large Cap Fund - Direct Plan - Growth Option",
+        "scheme_category": "Equity Scheme - Large Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 107.7149,
+        "ret_1y": 3.38,
+        "cagr_3y": 10.67,
+        "cagr_5y": 15.35,
+        "max_dd_3y": -15.37,
+        "max_dd_peak_date": "2024-09-27",
+        "max_dd_trough_date": "2025-02-28"
+      },
+      "regular": {
+        "scheme_code": 106235,
+        "scheme_name": "Nippon India Large Cap Fund - Regular Plan - Growth Option",
+        "scheme_category": "Equity Scheme - Large Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 95.4843,
+        "ret_1y": 2.59,
+        "cagr_3y": 9.75,
+        "cagr_5y": 14.38,
+        "max_dd_3y": -15.69,
+        "max_dd_peak_date": "2024-09-27",
+        "max_dd_trough_date": "2025-02-28"
+      },
+      "direct_vs_regular_spread_pct": 0.92
+    },
+    "Kotak Emerging Equity / Midcap": {
+      "canonical": "Kotak Emerging Equity / Midcap",
+      "category": "mid_cap",
+      "direct": {
+        "scheme_code": 119775,
+        "scheme_name": "Kotak Mid Cap Fund - Direct Plan - Growth",
+        "scheme_category": "Equity Schemes - Mid Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 166.359,
+        "ret_1y": 6.63,
+        "cagr_3y": 13.69,
+        "cagr_5y": 15.93,
+        "max_dd_3y": -20.87,
+        "max_dd_peak_date": "2024-12-16",
+        "max_dd_trough_date": "2025-02-28"
+      },
+      "regular": {
+        "scheme_code": 104908,
+        "scheme_name": "Kotak Mid Cap Fund - Regular Plan - Growth",
+        "scheme_category": "Equity Schemes - Mid Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 141.713,
+        "ret_1y": 5.59,
+        "cagr_3y": 12.52,
+        "cagr_5y": 14.66,
+        "max_dd_3y": -21.03,
+        "max_dd_peak_date": "2024-12-16",
+        "max_dd_trough_date": "2025-02-28"
+      },
+      "direct_vs_regular_spread_pct": 1.17
+    },
+    "Tata Small Cap": {
+      "canonical": "Tata Small Cap",
+      "category": "small_cap",
+      "direct": {
+        "scheme_code": 145206,
+        "scheme_name": "Tata Small Cap Fund - Direct Plan - Growth Option",
+        "scheme_category": "Equity Scheme - Small Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 41.9715,
+        "ret_1y": 2.08,
+        "cagr_3y": 6.2,
+        "cagr_5y": 13.07,
+        "max_dd_3y": -30.9,
+        "max_dd_peak_date": "2024-10-16",
+        "max_dd_trough_date": "2026-03-30"
+      },
+      "regular": {
+        "scheme_code": 145208,
+        "scheme_name": "Tata Small Cap Fund - Regular Plan - Growth Option",
+        "scheme_category": "Equity Scheme - Small Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 36.7047,
+        "ret_1y": 0.8,
+        "cagr_3y": 4.79,
+        "cagr_5y": 11.37,
+        "max_dd_3y": -32.23,
+        "max_dd_peak_date": "2024-10-16",
+        "max_dd_trough_date": "2026-03-31"
+      },
+      "direct_vs_regular_spread_pct": 1.41
+    },
+    "Axis Small Cap": {
+      "canonical": "Axis Small Cap",
+      "category": "small_cap",
+      "direct": {
+        "scheme_code": 125354,
+        "scheme_name": "Axis Small Cap Fund - Direct Plan - Growth Option",
+        "scheme_category": "Equity Schemes - Small Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 139.35,
+        "ret_1y": 16.24,
+        "cagr_3y": 13.12,
+        "cagr_5y": 15.91,
+        "max_dd_3y": -19.43,
+        "max_dd_peak_date": "2024-09-23",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "regular": {
+        "scheme_code": 125350,
+        "scheme_name": "Axis Small Cap Fund - Regular Plan - Growth Option",
+        "scheme_category": "Equity Schemes - Small Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 118.9,
+        "ret_1y": 15.09,
+        "cagr_3y": 11.95,
+        "cagr_5y": 14.59,
+        "max_dd_3y": -19.8,
+        "max_dd_peak_date": "2024-09-23",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "direct_vs_regular_spread_pct": 1.17
+    },
+    "Motilal Oswal Nasdaq 100": {
+      "canonical": "Motilal Oswal Nasdaq 100",
+      "category": "global",
+      "direct": {
+        "scheme_code": 145552,
+        "scheme_name": "Motilal Oswal Nasdaq 100 Fund of Fund",
+        "scheme_category": "Other Scheme - FoF Domestic",
+        "latest_date": "2026-12-17",
+        "latest_nav": 61.4783,
+        "ret_1y": 24.24,
+        "cagr_3y": 28.78,
+        "cagr_5y": 19.49,
+        "max_dd_3y": -26.21,
+        "max_dd_peak_date": "2025-01-24",
+        "max_dd_trough_date": "2025-04-09"
+      },
+      "regular": {
+        "scheme_code": 145551,
+        "scheme_name": "Motilal Oswal Nasdaq 100 Fund of Fund",
+        "scheme_category": "Other Scheme - FoF Domestic",
+        "latest_date": "2026-12-17",
+        "latest_nav": 59.6246,
+        "ret_1y": 23.87,
+        "cagr_3y": 28.33,
+        "cagr_5y": 19.05,
+        "max_dd_3y": -26.26,
+        "max_dd_peak_date": "2025-01-24",
+        "max_dd_trough_date": "2025-04-09"
+      },
+      "direct_vs_regular_spread_pct": 0.45
+    },
+    "ICICI Prudential Multi-Asset": {
+      "canonical": "ICICI Prudential Multi-Asset",
+      "category": "debt_hybrid",
+      "direct": {
+        "scheme_code": 120334,
+        "scheme_name": "ICICI Prudential Multi Asset Allocation Fund - Direct Plan - Growth",
+        "scheme_category": "Hybrid Schemes - Multi Asset Allocation Fund",
+        "latest_date": "2026-12-16",
+        "latest_nav": 899.148,
+        "ret_1y": 0.51,
+        "cagr_3y": 11.82,
+        "cagr_5y": 15.69,
+        "max_dd_3y": -9.51,
+        "max_dd_peak_date": "2026-02-11",
+        "max_dd_trough_date": "2026-03-23"
+      },
+      "regular": {
+        "scheme_code": 101144,
+        "scheme_name": "ICICI Prudential Multi Asset Allocation Fund - Regular Plan - Growth",
+        "scheme_category": "Hybrid Schemes - Multi Asset Allocation Fund",
+        "latest_date": "2026-12-16",
+        "latest_nav": 809.7508,
+        "ret_1y": -0.11,
+        "cagr_3y": 11.03,
+        "cagr_5y": 14.89,
+        "max_dd_3y": -9.58,
+        "max_dd_peak_date": "2026-02-11",
+        "max_dd_trough_date": "2026-03-23"
+      },
+      "direct_vs_regular_spread_pct": 0.79
+    },
+    "HDFC Nifty 50 Index": {
+      "canonical": "HDFC Nifty 50 Index",
+      "category": "large_index",
+      "direct": {
+        "scheme_code": 119063,
+        "scheme_name": "HDFC Nifty 50 Index Fund - Direct Plan - Growth Option",
+        "scheme_category": "Other Scheme - Index Funds",
+        "latest_date": "2026-12-17",
+        "latest_nav": 251.1793,
+        "ret_1y": 0.12,
+        "cagr_3y": 7.13,
+        "cagr_5y": 9.58,
+        "max_dd_3y": -15.52,
+        "max_dd_peak_date": "2024-09-26",
+        "max_dd_trough_date": "2025-03-04"
+      },
+      "regular": {
+        "scheme_code": 101525,
+        "scheme_name": "HDFC Nifty 50 Index Fund - Regular Plan - Growth Option",
+        "scheme_category": "Other Scheme - Index Funds",
+        "latest_date": "2026-12-17",
+        "latest_nav": 245.1613,
+        "ret_1y": -0.04,
+        "cagr_3y": 6.98,
+        "cagr_5y": 9.39,
+        "max_dd_3y": -15.58,
+        "max_dd_peak_date": "2024-09-26",
+        "max_dd_trough_date": "2025-03-04"
+      },
+      "direct_vs_regular_spread_pct": 0.15
+    },
+    "SBI Contra Fund": {
+      "canonical": "SBI Contra Fund",
+      "category": "flexi_multi",
+      "direct": {
+        "scheme_code": 119835,
+        "scheme_name": "SBI CONTRA FUND - Direct Plan - Growth",
+        "scheme_category": "Equity Scheme - Contra Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 423.2769,
+        "ret_1y": -1.49,
+        "cagr_3y": 8.19,
+        "cagr_5y": 15.08,
+        "max_dd_3y": -15.84,
+        "max_dd_peak_date": "2024-09-27",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "regular": {
+        "scheme_code": 102414,
+        "scheme_name": "SBI CONTRA FUND - Regular Plan - Growth",
+        "scheme_category": "Equity Scheme - Contra Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 383.3808,
+        "ret_1y": -2.24,
+        "cagr_3y": 7.28,
+        "cagr_5y": 14.1,
+        "max_dd_3y": -16.17,
+        "max_dd_peak_date": "2024-09-27",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "direct_vs_regular_spread_pct": 0.91
+    },
+    "Quant Flexi Cap": {
+      "canonical": "Quant Flexi Cap",
+      "category": "flexi_multi",
+      "direct": {
+        "scheme_code": 120843,
+        "scheme_name": "Quant Flexi Cap Fund - Direct Plan - Growth Option",
+        "scheme_category": "Equity Scheme - Flexi Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 119.3411,
+        "ret_1y": 8.59,
+        "cagr_3y": 10.47,
+        "cagr_5y": 14.78,
+        "max_dd_3y": -24.71,
+        "max_dd_peak_date": "2024-09-27",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "regular": {
+        "scheme_code": 109830,
+        "scheme_name": "Quant Flexi Cap Fund - Regular Plan - Growth Option",
+        "scheme_category": "Equity Scheme - Flexi Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 105.6848,
+        "ret_1y": 7.38,
+        "cagr_3y": 9.22,
+        "cagr_5y": 13.43,
+        "max_dd_3y": -25.09,
+        "max_dd_peak_date": "2024-09-27",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "direct_vs_regular_spread_pct": 1.25
+    },
+    "Canara Robeco Small Cap": {
+      "canonical": "Canara Robeco Small Cap",
+      "category": "small_cap",
+      "direct": {
+        "scheme_code": 146130,
+        "scheme_name": "Canara Robeco Small Cap Fund - Direct Plan - GROWTH OPTION",
+        "scheme_category": "Equity Schemes - Small Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 44.93,
+        "ret_1y": 7.46,
+        "cagr_3y": 8.65,
+        "cagr_5y": 13.58,
+        "max_dd_3y": -23.61,
+        "max_dd_peak_date": "2024-09-23",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "regular": {
+        "scheme_code": 146127,
+        "scheme_name": "Canara Robeco Small Cap Fund - Regular Plan - GROWTH OPTION",
+        "scheme_category": "Equity Schemes - Small Cap Fund",
+        "latest_date": "2026-12-17",
+        "latest_nav": 40.0,
+        "ret_1y": 6.21,
+        "cagr_3y": 7.35,
+        "cagr_5y": 12.09,
+        "max_dd_3y": -23.99,
+        "max_dd_peak_date": "2024-09-23",
+        "max_dd_trough_date": "2025-03-03"
+      },
+      "direct_vs_regular_spread_pct": 1.3
+    }
+  }
+}

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inside 242 Real Indian DIY Portfolios — Independent Public Audit for Zomint</title>
+  <meta name="description" content="Independent 91-day audit of 242 real Indian DIY mutual fund portfolios (and 55 Zomint-ICP portfolios at ₹25K+ SIP / ₹5L+ corpus) from r/mutualfunds paired with live AMFI/MFAPI Direct vs. Regular NAV benchmarks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="container">
+        <div class="header-top">
+          <div class="brand-col">
+            <div class="eyebrow">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Independent Public Audit for Zomint · r/mutualfunds + Live AMFI/MFAPI NAVs</span>
+            </div>
+            <h1>Inside 242 Real Indian DIY Portfolios: Why ₹25K+ SIP Investors Get More Cluttered — Not Cleaner</h1>
+            <p class="lead">
+              Across <strong>913 unique Indian <code>r/mutualfunds</code> threads</strong> (Sep 18 – Dec 17, 2026), we audited <strong>242 structured DIY portfolios</strong> and isolated the <strong>55 Zomint-ICP portfolios</strong> (explicit <code>≥ ₹25K/mo SIP</code> or <code>≥ ₹5L corpus</code>). Higher-ticket DIYers don’t outgrow mistakes: <strong>29.1%</strong> hold 6+ funds (vs. 21.9% overall), <strong>56.4%</strong> stack Large/Index + Flexi-Cap, <strong>56.4%</strong> sit 100% pure equity, and <strong>87.3%</strong> hold zero dedicated global funds — while <strong>Zomint has 0 mentions</strong> across all 913 threads.
+            </p>
+          </div>
+          <div class="window-box" id="audit-window-box">
+            <div class="window-box-label">Verified 91-Day Audit Window</div>
+            <div class="window-box-value" id="window-dates">Sep 18 – Dec 17, 2026</div>
+            <div class="window-box-sub" id="window-summary">Loading verified dataset…</div>
+            <div class="window-box-meta" id="window-mfapi">AMFI/MFAPI NAVs through Dec 17, 2026</div>
+          </div>
+        </div>
+
+        <!-- 3-CARD CORPUS FUNNEL STRIP -->
+        <div class="sample-strip" id="sample-strip" aria-label="Exact audit funnel and cohort definitions"></div>
+
+        <!-- NON-OPTIONAL SAMPLING & METHOD GUARDRAILS -->
+        <div class="guardrail-banner" role="note">
+          <strong>Method &amp; Sampling Guardrails:</strong>
+          <code>r/mutualfunds</code> is a self-selected, English-speaking DIY community (skews younger, salaried, and Direct-plan oriented) — it is <strong>not</strong> a representative survey of all Indian mutual fund investors.
+          Every empirical count below traces 1-to-1 to the 91-day pull (<code>1,470</code> raw posts → <code>913</code> deduplicated Indian threads → <code>242</code> personal portfolios naming ≥ 2 Indian mutual funds → <code>55</code> Zomint-ICP portfolios with explicit <code>≥ ₹25K/mo SIP</code> or <code>≥ ₹5L corpus</code>).
+          Nuance noted transparently: <strong>54.5%</strong> hold Parag Parikh Flexi Cap (which embeds ~11–13% foreign equity inside an Indian Flexi Cap, not a dedicated global fund), and some hold Multi-Asset funds inside the Hybrid bucket.
+          Every live Direct-vs-Regular return spread and 3Y drawdown comes directly from official AMFI scheme codes via <code>api.mfapi.in</code> (as of Dec 17, 2026). The interactive calculator in Section 5 is explicitly labeled illustrative math, separate from the empirical audit.
+        </div>
+      </div>
+
+      <!-- STICKY SECTION NAV -->
+      <nav class="section-nav" aria-label="Audit sections">
+        <div class="container nav-inner">
+          <a class="nav-pill active" href="#pillars">1. Zomint 3-Pillar Gaps</a>
+          <a class="nav-pill" href="#funds">2. "Same 6 Funds" Trap</a>
+          <a class="nav-pill" href="#triggers">3. Triggers &amp; Regular-vs-Direct</a>
+          <a class="nav-pill" href="#playbook">4. Shavir Growth Playbook</a>
+          <a class="nav-pill" href="#widget">5. Live Compare Widget</a>
+          <a class="nav-pill" href="#evidence">6. Verbatim Evidence <span class="nav-count" id="nav-evidence-count">242</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main class="container main-body">
+      <div id="loading-banner" class="status-banner">Loading verified r/mutualfunds + AMFI dataset…</div>
+      <div id="error-banner" class="status-banner status-error hidden"></div>
+
+      <!-- SECTION 1: ZOMINT 3-PILLAR GAP SCORECARD -->
+      <section id="pillars" class="dash-section">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Section 1 · Empirical Portfolio Audit · n = 242 Structured Portfolios (55 Zomint ICP)</span>
+            <h2>Testing Zomint’s 3 Core Verticals Against Real DIY Portfolios</h2>
+            <p class="section-desc">
+              Zomint’s product rests on three concrete promises: <strong>Portfolio Review</strong> (fixing overlap &amp; clutter), <strong>Global Investing</strong>, and <strong>Gold &amp; Silver</strong> diversification — targeted at families with <code>≥ ₹25K/mo SIP</code> or <code>≥ ₹5L corpus</code>. Toggle cohorts below to see how higher-ticket DIYers actually fare.
+            </p>
+          </div>
+          <div class="cohort-toggle" id="cohort-toggle" role="group" aria-label="Select portfolio cohort">
+            <button type="button" class="toggle-btn active" data-cohort="icp">Zomint ICP (n = 55)</button>
+            <button type="button" class="toggle-btn" data-cohort="all">All Audited (n = 242)</button>
+          </div>
+        </div>
+
+        <!-- 4 HEADLINE KPI CARDS -->
+        <div class="kpi-grid" id="pillar-kpis"></div>
+
+        <div class="grid-2-wide mt-16">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Structural Portfolio Gaps: All DIY (242) vs. Zomint ICP (55)</h3>
+                <p class="card-sub">Percentage of audited portfolios exhibiting each verifiable gap. Notice that clutter, Large+Flexi stacking, and 100% pure-equity exposure all <strong>rise</strong> in the ₹25K+ SIP / ₹5L+ cohort. Click any gap button below to filter verbatim portfolios.</p>
+              </div>
+            </div>
+            <div class="chart-box chart-tall">
+              <canvas id="chart-gaps"></canvas>
+            </div>
+            <div class="quick-filter-row" id="gap-quick-filters"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Asset-Class Penetration &amp; Fund-Count Distribution</h3>
+                <p class="card-sub">Share of portfolios holding ≥ 1 fund in each SEBI bucket (All 242 vs. ICP 55), plus exact fund-count buckets.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Asset Bucket</th>
+                    <th class="num">All (n=242)</th>
+                    <th class="num col-icp">Zomint ICP (n=55)</th>
+                  </tr>
+                </thead>
+                <tbody id="cat-penetration-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="mini-subhead">Fund-Count Distribution (How Bloated Do DIY Portfolios Get?)</div>
+            <div class="fc-bars" id="fc-bars"></div>
+            <p class="table-footnote">
+              Even among ₹25K+ SIP / ₹5L+ investors, median fund count is <strong>4</strong> (mean <strong>4.76</strong>; max <strong>11</strong>) and <strong>29.1%</strong> hold 6+ schemes — creating monitoring fatigue without solving global or downside diversification.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: THE "SAME 6 FUNDS" TRAP + LIVE AMFI BENCHMARKS -->
+      <section id="funds" class="dash-section">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Section 2 · Crowded Holdings + Live AMFI/MFAPI Benchmarks (Dec 17, 2026)</span>
+            <h2>The "Same 6 Funds" Trap &amp; Late-2026 Performance Chasing</h2>
+            <p class="section-desc">
+              DIY investors aren’t picking randomly — they’re herding into the exact same recent 1Y/3Y winners on Groww/Coin. Cross-referencing our 242 audited portfolios with <strong>live AMFI/MFAPI Direct &amp; Regular NAVs</strong> reveals both extreme small/mid-cap crowding (<strong>−20% to −29% 3Y drawdowns</strong>) and where Regular-plan spreads are narrow vs. wide.
+            </p>
+          </div>
+        </div>
+
+        <div class="insight-callout">
+          <div class="callout-badge">LIVE AMFI REALITY CHECK</div>
+          <p>
+            While <strong>UTI Nifty 50 Index</strong> returned <code>+0.20%</code> over the past 12 months (<code>+7.20%</code> 3Y CAGR), late-2026 DIYers crowded into <strong>Bandhan Small Cap</strong> (<code>#2 overall, 26.4% of portfolios</code>; <code>+17.95% 3Y</code>, <code>−22.78% DD</code>) and <strong>Invesco India Smallcap</strong> (<code>16.9%</code>; <code>+29.26% 1Y</code>, <code>−23.41% DD</code>). Meanwhile, the two sleeves <strong>70%–89% of DIYers skipped</strong> — <strong>Motilal Oswal Nasdaq 100 FoF</strong> (<code>+28.78% 3Y CAGR</code>) and <strong>SBI Gold Fund</strong> (<code>+25.32% 3Y CAGR</code>) — led 3-year returns by a wide margin.
+          </p>
+        </div>
+
+        <div class="card mt-16">
+          <div class="card-head">
+            <div>
+              <h3>Top 16 Most-Held Mutual Funds (with Verified Live Direct vs. Regular AMFI Benchmarks)</h3>
+              <p class="card-sub">Click any fund row to inspect the real portfolios holding it in Verbatim Evidence. Spread = exact observed 3Y Direct CAGR minus 3Y Regular CAGR from AMFI NAV series through Dec 17, 2026.</p>
+            </div>
+            <div class="pill-filters" id="fund-sort-pills">
+              <button type="button" class="pill-btn active" data-sort="count_all">Sort: Most Held</button>
+              <button type="button" class="pill-btn" data-sort="count_icp">Sort: Zomint ICP</button>
+              <button type="button" class="pill-btn" data-sort="drawdown">Sort: Deepest 3Y DD</button>
+              <button type="button" class="pill-btn" data-sort="spread">Sort: Widest Reg Spread</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table clickable-table" id="top-funds-table">
+              <thead>
+                <tr>
+                  <th>Canonical Mutual Fund</th>
+                  <th>Bucket</th>
+                  <th class="num">All (n=242)</th>
+                  <th class="num col-icp">ICP (n=55)</th>
+                  <th class="num">1Y Direct</th>
+                  <th class="num">3Y Direct CAGR</th>
+                  <th class="num">3Y Max DD</th>
+                  <th class="num">Reg–Dir Spread</th>
+                </tr>
+              </thead>
+              <tbody id="top-funds-tbody"></tbody>
+            </table>
+          </div>
+          <p class="table-footnote">
+            Source: Holdings parsed verbatim from 242 Indian <code>r/mutualfunds</code> portfolios; performance &amp; Direct-vs-Regular spreads computed from pinned official AMFI scheme codes on <code>api.mfapi.in</code> (latest NAV: Dec 16–17, 2026). Trailing returns are factual historical context, not investment advice.
+          </p>
+        </div>
+
+        <div class="grid-2-equal mt-16">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Top Same-Category Redundant Pairs Held Together</h3>
+                <p class="card-sub">Exact portfolios holding two active funds in the <strong>exact same</strong> SEBI equity bucket — duplicating fees, research tracking, and drawdowns. Click any pair to filter Evidence.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table clickable-table">
+                <thead>
+                  <tr>
+                    <th>Co-Held Redundant Pair</th>
+                    <th>Same Bucket</th>
+                    <th class="num">Portfolios</th>
+                  </tr>
+                </thead>
+                <tbody id="redundant-pairs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Strategic Spread Nuance for Zomint’s MFD Model</h3>
+                <p class="card-sub">What live AMFI Regular–Direct spreads actually say about how Zomint should position its advisory value.</p>
+              </div>
+            </div>
+            <div class="spread-nuance-list">
+              <div class="nuance-item nuance-green">
+                <div class="nuance-head">
+                  <strong>Core Index, Gold &amp; Global: 0.12% – 0.45%/yr spread</strong>
+                  <span class="mono-pill">Low friction</span>
+                </div>
+                <p>UTI Nifty 50 (<code>0.12%</code>), HDFC Nifty 50 (<code>0.15%</code>), SBI Gold (<code>0.23%</code>), and Nasdaq 100 FoF (<code>0.45%</code>) have minimal Regular–Direct gaps — making core + global + gold allocation an easy, high-trust entry wedge.</p>
+              </div>
+              <div class="nuance-item nuance-amber">
+                <div class="nuance-head">
+                  <strong>Core Flexi-Cap Anchors: 0.70% – 0.79%/yr spread</strong>
+                  <span class="mono-pill">Explainable value</span>
+                </div>
+                <p>Parag Parikh Flexi Cap (<code>0.74%</code>), HDFC Flexi Cap (<code>0.74%</code>), HDFC Mid-Cap (<code>0.70%</code>), and ICICI Multi-Asset (<code>0.79%</code>) sit right in the zone where preventing one allocation mistake or panic exit dwarfs the trail.</p>
+              </div>
+              <div class="nuance-item nuance-red">
+                <div class="nuance-head">
+                  <strong>Active Small/Mid-Cap Crowd Favorites: 1.17% – 1.61%/yr spread</strong>
+                  <span class="mono-pill">High objection risk</span>
+                </div>
+                <p>Invesco Smallcap (<code>1.61%</code>), Bandhan Small Cap (<code>1.50%</code>), Edelweiss Mid Cap (<code>1.48%</code>), and Tata Small Cap (<code>1.41%</code>) carry wide Regular spreads — so Zomint wins trust by showing transparent blended portfolio spreads (~<code>0.55–0.75%</code>), not dodging the question.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: TRIGGERS & REGULAR-VS-DIRECT SENTIMENT -->
+      <section id="triggers" class="dash-section">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Section 3 · Full Voice-of-Investor Corpus (n = 913 Indian Threads)</span>
+            <h2>Why DIY Investors Ask for Help — &amp; The Real "Regular vs. Direct" Sentiment</h2>
+            <p class="section-desc">
+              Every thread across the 913-post Indian corpus was tagged for investor help-seeking triggers, platform mentions, and explicit discussion of agents, distributors, bank RMs, or financial advisors.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2-wide">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>What Triggers a DIY Investor to Seek Outside Help?</h3>
+                <p class="card-sub">Multi-label trigger prevalence across All 913 threads, 242 portfolios, and 55 Zomint-ICP portfolios. Notice how <strong>Overlap/Clutter (+10.5 pp)</strong> and <strong>Life Goals &amp; Tax (+6.5 pp)</strong> spike in the ICP cohort.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table clickable-table">
+                <thead>
+                  <tr>
+                    <th>Help-Seeking Trigger</th>
+                    <th class="num">All Threads (913)</th>
+                    <th class="num">Portfolios (242)</th>
+                    <th class="num col-icp">Zomint ICP (55)</th>
+                  </tr>
+                </thead>
+                <tbody id="triggers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Organic Brand Share-of-Voice (913 Threads)</h3>
+                <p class="card-sub">Platforms explicitly named by Indian retail investors in this 91-day window.</p>
+              </div>
+            </div>
+            <div class="chart-box chart-med">
+              <canvas id="chart-platforms"></canvas>
+            </div>
+            <div class="whitespace-alert">
+              <strong>0 Zomint mentions across 913 threads:</strong> DIY brokers (<code>Groww: 81</code>, <code>Zerodha Coin: 38</code>, <code>INDmoney: 19</code>) own execution chatter, while traditional distributors (<code>NJ Wealth: 3</code>) appear only in exit complaints. Advisory-led wealth brands have virtually <strong>zero organic presence</strong> where ₹25K+ SIP families ask for reviews.
+            </div>
+          </div>
+        </div>
+
+        <!-- REGULAR VS DIRECT / ADVISOR VERBATIM LEDGER -->
+        <div class="card mt-16">
+          <div class="card-head">
+            <div>
+              <h3>Verbatim Regular-Plan, Agent &amp; Advisor Ledger (25 Verified Threads)</h3>
+              <p class="card-sub">Every unique Indian thread in the 91-day window discussing agents, bank RMs, distributors, Regular→Direct switches, or searching for a trustworthy advisor. Click any title to verify directly on Reddit.</p>
+            </div>
+            <div class="pill-filters" id="advisor-stance-filters">
+              <button type="button" class="pill-btn active" data-stance="all">All (25)</button>
+              <button type="button" class="pill-btn" data-stance="Leaving / Questioning Traditional MFD">Leaving / Questioning MFD</button>
+              <button type="button" class="pill-btn" data-stance="Seeking / Using Advisor">Seeking / Using Advisor</button>
+              <button type="button" class="pill-btn" data-stance="Regular vs. Direct / Advisor Discussion">Regular vs. Direct Debate</button>
+            </div>
+          </div>
+          <div class="advisor-insight-strip">
+            <strong>The Key Takeaway for Zomint’s Positioning:</strong>
+            Investors aren’t anti-advisor — they’re fleeing <strong>traditional agents who dump 17–50 funds</strong> (<code>50 mutual funds for retirement</code>, <code>17 existing Regular funds</code>) and disappear after taking commissions. Meanwhile, high-earning households literally post on Reddit asking: <em>“Need a registered and trustworthy financial advisor… FIRE goals and tax savings.”</em>
+          </div>
+          <div class="ledger-list" id="advisor-ledger-list"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: ACTIONABLE PLAYBOOK FOR SHAVIR & BEKIFAAYATI -->
+      <section id="playbook" class="dash-section">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Section 4 · Ready-to-Use 0-to-1 Growth Playbook · Content + Marketing + Product</span>
+            <h2>How Zomint &amp; Bekifaayati Can Use This Audit Tomorrow</h2>
+            <p class="section-desc">
+              Generic finance videos pull beginner ₹500 SIP viewers. Below are <strong>5 ready-to-shoot Bekifaayati hooks</strong> and <strong>3 Zomint landing-page / sales-call proof blocks</strong> anchored strictly to verified numbers from this audit — engineered to pull Zomint’s ₹25K+ SIP / ₹5L+ ICP.
+            </p>
+          </div>
+          <button type="button" class="btn-emerald" id="btn-copy-brief">Copy Executive Brief for Shavir</button>
+        </div>
+
+        <div class="playbook-grid" id="hooks-grid"></div>
+
+        <div class="proof-grid mt-16" id="proof-grid"></div>
+      </section>
+
+      <!-- SECTION 5: LIVE PORTFOLIO COMPARE & SENSITIVITY PROTOTYPE -->
+      <section id="widget" class="dash-section">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Section 5 · Working Lead-Magnet Prototype · Bekifaayati → Zomint Funnel Concept</span>
+            <h2>Live Prototype: "Compare Your Portfolio Against 242 Real Indian DIYers"</h2>
+            <p class="section-desc">
+              A working zero-login funnel concept Shavir could drop right inside a Bekifaayati video description. Pick a real-world preset or select your funds below to benchmark structure against our 242 audited portfolios — plus inspect <strong>transparent, live AMFI Regular-vs-Direct spread math</strong> vs. behavioral drag.
+            </p>
+          </div>
+        </div>
+
+        <div class="card widget-card">
+          <div class="widget-presets">
+            <span class="preset-label">Load Real-World Preset:</span>
+            <button type="button" class="preset-btn active" data-preset="cluttered_icp">₹50K SIP "Same 6 Funds" Clutter</button>
+            <button type="button" class="preset-btn" data-preset="smallcap_chaser">₹1L SIP Small/Mid-Cap Chaser</button>
+            <button type="button" class="preset-btn" data-preset="family_six">Shavir’s Classic "6 Funds + Family Goals"</button>
+            <button type="button" class="preset-btn" data-preset="balanced_zomint">Clean Core + Global + Gold Mix</button>
+          </div>
+
+          <div class="widget-layout">
+            <!-- Left: Fund selector + SIP input -->
+            <div class="widget-inputs">
+              <div class="widget-control-row">
+                <div class="sip-control">
+                  <label for="w-sip-input">Monthly SIP (₹)</label>
+                  <div class="sip-input-wrap">
+                    <input type="range" id="w-sip-range" min="10000" max="200000" step="5000" value="50000" />
+                    <span class="sip-val mono" id="w-sip-display">₹50,000/mo</span>
+                  </div>
+                </div>
+                <div class="sip-control">
+                  <label for="w-horizon-select">Horizon</label>
+                  <select id="w-horizon-select">
+                    <option value="5">5 Years</option>
+                    <option value="10" selected>10 Years</option>
+                    <option value="15">15 Years</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="fund-picker-head">
+                <strong>Select Your Mutual Funds (<span id="w-selected-count">0</span> selected)</strong>
+                <button type="button" class="link-btn" id="w-clear-btn">Clear all</button>
+              </div>
+              <div class="fund-chip-groups" id="w-fund-chips"></div>
+            </div>
+
+            <!-- Right: Live Diagnostic + Illustrative Behavioral Sensitivity -->
+            <div class="widget-output">
+              <div class="diag-header">
+                <div>
+                  <div class="diag-eyebrow">INSTANT BENCHMARK VS. 242 AUDITED INDIAN PORTFOLIOS</div>
+                  <h3 id="w-verdict-title">Select at least 2 funds to audit</h3>
+                </div>
+                <div class="icp-pill" id="w-icp-badge">Zomint ICP Eligible</div>
+              </div>
+
+              <div class="diag-metrics-row" id="w-diag-metrics"></div>
+
+              <div class="diag-flags" id="w-diag-flags"></div>
+
+              <!-- Illustrative Direct vs Regular Sensitivity Box -->
+              <div class="sensitivity-box">
+                <div class="sens-head">
+                  <div>
+                    <span class="sens-tag">ILLUSTRATIVE SENSITIVITY · SEPARATE FROM EMPIRICAL AUDIT</span>
+                    <h4>Live AMFI Regular Spread vs. DIY Behavioral Drag</h4>
+                  </div>
+                  <select id="w-mistake-select" aria-label="DIY behavioral mistake scenario">
+                    <option value="drag_15" selected>Scenario: 1.5%/yr overlap &amp; laggard fund drag</option>
+                    <option value="pause_9m">Scenario: Pausing SIP for 9 mos during a −22% drawdown</option>
+                    <option value="no_global">Scenario: Missing 15% Global + 10% Gold diversification</option>
+                    <option value="disciplined">Scenario: Disciplined DIY (0% behavioral drag — Direct wins)</option>
+                  </select>
+                </div>
+                <div class="sens-bars" id="w-sens-bars"></div>
+                <p class="sens-note" id="w-sens-note"></p>
+              </div>
+
+              <div class="widget-cta-strip">
+                <div>
+                  <strong>How this converts Bekifaayati viewers:</strong> Instead of pushing a generic sign-up link, viewers see their exact overlap &amp; missing sleeves in 30 seconds — and hand Zomint’s wealth expert a pre-qualified portfolio brief.
+                </div>
+                <a class="btn-outline" href="https://www.zomint.com/" target="_blank" rel="noopener">Preview Zomint.com ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: SEARCHABLE VERBATIM EVIDENCE EXPLORER -->
+      <section id="evidence" class="dash-section">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Section 6 · 100% Verifiable Source Corpus · Every Quote Linked to Reddit</span>
+            <h2>Verbatim Portfolio Evidence Explorer (242 Audited Portfolios)</h2>
+            <p class="section-desc">
+              Inspect every single personal portfolio behind the numbers above. Filter by cohort, structural gap flag, trigger theme, or exact mutual fund held. Every card links directly to the original public <code>r/mutualfunds</code> thread.
+            </p>
+          </div>
+          <button type="button" class="btn-reset hidden" id="btn-reset-evidence">Reset filters</button>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <div class="filter-group filter-search">
+              <label for="ev-search">Search verbatim text or fund</label>
+              <input type="search" id="ev-search" placeholder="e.g. overlap, regular, bandhan, 47 lakh, nasdaq, home loan…" />
+            </div>
+            <div class="filter-group">
+              <label for="ev-cohort">Cohort</label>
+              <select id="ev-cohort">
+                <option value="all">All Audited (242)</option>
+                <option value="icp">Zomint ICP Only (55)</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="ev-flag">Portfolio Gap</label>
+              <select id="ev-flag">
+                <option value="all">All gaps</option>
+                <option value="ge_6_funds">6+ Funds (Cluttered)</option>
+                <option value="same_bucket_overlap">Same-Bucket Redundancy</option>
+                <option value="large_plus_flexi">Large/Index + Flexi Combo</option>
+                <option value="mid_small_heavy">Mid/Small/Thematic ≥ 50%</option>
+                <option value="no_global">0% Dedicated Global</option>
+                <option value="no_gold_silver">0% Gold / Silver</option>
+                <option value="pure_equity">100% Pure Equity</option>
+                <option value="agent_regular">Mentions Agent / Regular Plan</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="ev-trigger">Help Trigger</label>
+              <select id="ev-trigger">
+                <option value="all">All triggers</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="ev-fund">Held Fund</label>
+              <select id="ev-fund">
+                <option value="all">All funds</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="evidence-meta-row">
+            <span id="ev-showing-count">Showing 0 portfolios</span>
+            <span class="ev-sort-note">Sorted newest first (Dec 17 → Sep 18, 2026)</span>
+          </div>
+
+          <div class="evidence-list" id="evidence-list"></div>
+
+          <div class="load-more-wrap hidden" id="ev-load-more-wrap">
+            <button type="button" class="btn-primary" id="btn-load-more">Load 30 more portfolios</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-identity">
+          <strong>Lakshay Papneja</strong> ·
+          <a href="mailto:lakshaypapneja6@gmail.com">lakshaypapneja6@gmail.com</a> ·
+          <a href="https://lakshaypapneja.me" target="_blank" rel="noopener">lakshaypapneja.me</a>
+        </div>
+        <p class="footer-disclaimer">
+          Built independently from public <code>r/mutualfunds</code> threads (via Arctic Shift public archive) and live AMFI scheme NAVs (<code>api.mfapi.in</code>). Not affiliated with Zomint (Zomint Services Pvt. Ltd. / Zomint Tech Pvt. Ltd.) or Bekifaayati. Informational research only — not investment advice.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
