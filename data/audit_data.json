@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-18T06:03:56Z",
+    "generated_at_utc": "2026-12-19T08:05:46Z",
     "subreddit": "r/mutualfunds",
     "window_start": "2026-09-18",
     "window_end": "2026-12-17",
@@ -15,7 +15,11 @@
     "icp_share_pct": 22.7,
     "icp_definition": "Explicit Monthly SIP ≥ ₹25,000 OR Explicit Current Corpus / Lump Sum ≥ ₹5,00,000 (matching Zomint's published threshold)",
     "mfapi_latest_date": "2026-12-17",
-    "mfapi_fund_count": 27
+    "mfapi_fund_count": 27,
+    "raw_comments_pulled": 8198,
+    "comments_analyzed": 7834,
+    "comment_threads": 1242,
+    "rest_portfolios": 187
   },
   "cohorts": {
     "all": {
@@ -48,55 +52,120 @@
       "flags": {
         "ge_5_funds": {
           "count": 89,
-          "pct": 36.8
+          "n": 242,
+          "pct": 36.8,
+          "ci95": [
+            31.0,
+            43.0
+          ]
         },
         "ge_6_funds": {
           "count": 53,
-          "pct": 21.9
+          "n": 242,
+          "pct": 21.9,
+          "ci95": [
+            17.2,
+            27.5
+          ]
         },
         "same_bucket_overlap": {
           "count": 106,
-          "pct": 43.8
+          "n": 242,
+          "pct": 43.8,
+          "ci95": [
+            37.7,
+            50.1
+          ]
         },
         "large_plus_flexi": {
           "count": 98,
-          "pct": 40.5
+          "n": 242,
+          "pct": 40.5,
+          "ci95": [
+            34.5,
+            46.8
+          ]
         },
         "any_structural_overlap": {
           "count": 163,
-          "pct": 67.4
+          "n": 242,
+          "pct": 67.4,
+          "ci95": [
+            61.2,
+            73.0
+          ]
         },
         "mid_small_heavy": {
           "count": 97,
-          "pct": 40.1
+          "n": 242,
+          "pct": 40.1,
+          "ci95": [
+            34.1,
+            46.4
+          ]
         },
         "no_global": {
           "count": 216,
-          "pct": 89.3
+          "n": 242,
+          "pct": 89.3,
+          "ci95": [
+            84.7,
+            92.6
+          ]
         },
         "no_gold_silver": {
           "count": 169,
-          "pct": 69.8
+          "n": 242,
+          "pct": 69.8,
+          "ci95": [
+            63.8,
+            75.3
+          ]
         },
         "no_debt_hybrid": {
           "count": 162,
-          "pct": 66.9
+          "n": 242,
+          "pct": 66.9,
+          "ci95": [
+            60.8,
+            72.6
+          ]
         },
         "pure_equity": {
           "count": 117,
-          "pct": 48.3
+          "n": 242,
+          "pct": 48.3,
+          "ci95": [
+            42.1,
+            54.6
+          ]
         },
         "holds_ppfas": {
           "count": 132,
-          "pct": 54.5
+          "n": 242,
+          "pct": 54.5,
+          "ci95": [
+            48.2,
+            60.7
+          ]
         },
         "no_global_even_excl_ppfas": {
           "count": 96,
-          "pct": 39.7
+          "n": 242,
+          "pct": 39.7,
+          "ci95": [
+            33.7,
+            45.9
+          ]
         },
         "mentions_agent_or_regular": {
           "count": 10,
-          "pct": 4.1
+          "n": 242,
+          "pct": 4.1,
+          "ci95": [
+            2.3,
+            7.4
+          ]
         }
       },
       "redundant_buckets": [
@@ -174,55 +243,237 @@
       "flags": {
         "ge_5_funds": {
           "count": 27,
-          "pct": 49.1
+          "n": 55,
+          "pct": 49.1,
+          "ci95": [
+            36.4,
+            61.9
+          ],
+          "vs_rest": {
+            "rest_count": 62,
+            "rest_n": 187,
+            "rest_pct": 33.2,
+            "diff_pp": 15.9,
+            "z": 2.15,
+            "p": 0.031,
+            "significant": true
+          }
         },
         "ge_6_funds": {
           "count": 16,
-          "pct": 29.1
+          "n": 55,
+          "pct": 29.1,
+          "ci95": [
+            18.8,
+            42.1
+          ],
+          "vs_rest": {
+            "rest_count": 37,
+            "rest_n": 187,
+            "rest_pct": 19.8,
+            "diff_pp": 9.3,
+            "z": 1.47,
+            "p": 0.142,
+            "significant": false
+          }
         },
         "same_bucket_overlap": {
           "count": 25,
-          "pct": 45.5
+          "n": 55,
+          "pct": 45.5,
+          "ci95": [
+            33.0,
+            58.5
+          ],
+          "vs_rest": {
+            "rest_count": 81,
+            "rest_n": 187,
+            "rest_pct": 43.3,
+            "diff_pp": 2.1,
+            "z": 0.28,
+            "p": 0.779,
+            "significant": false
+          }
         },
         "large_plus_flexi": {
           "count": 31,
-          "pct": 56.4
+          "n": 55,
+          "pct": 56.4,
+          "ci95": [
+            43.3,
+            68.6
+          ],
+          "vs_rest": {
+            "rest_count": 67,
+            "rest_n": 187,
+            "rest_pct": 35.8,
+            "diff_pp": 20.5,
+            "z": 2.73,
+            "p": 0.006,
+            "significant": true
+          }
         },
         "any_structural_overlap": {
           "count": 44,
-          "pct": 80.0
+          "n": 55,
+          "pct": 80.0,
+          "ci95": [
+            67.6,
+            88.4
+          ],
+          "vs_rest": {
+            "rest_count": 119,
+            "rest_n": 187,
+            "rest_pct": 63.6,
+            "diff_pp": 16.4,
+            "z": 2.28,
+            "p": 0.023,
+            "significant": true
+          }
         },
         "mid_small_heavy": {
           "count": 22,
-          "pct": 40.0
+          "n": 55,
+          "pct": 40.0,
+          "ci95": [
+            28.1,
+            53.2
+          ],
+          "vs_rest": {
+            "rest_count": 75,
+            "rest_n": 187,
+            "rest_pct": 40.1,
+            "diff_pp": -0.1,
+            "z": -0.01,
+            "p": 0.989,
+            "significant": false
+          }
         },
         "no_global": {
           "count": 48,
-          "pct": 87.3
+          "n": 55,
+          "pct": 87.3,
+          "ci95": [
+            76.0,
+            93.7
+          ],
+          "vs_rest": {
+            "rest_count": 168,
+            "rest_n": 187,
+            "rest_pct": 89.8,
+            "diff_pp": -2.6,
+            "z": -0.54,
+            "p": 0.589,
+            "significant": false
+          }
         },
         "no_gold_silver": {
           "count": 36,
-          "pct": 65.5
+          "n": 55,
+          "pct": 65.5,
+          "ci95": [
+            52.3,
+            76.6
+          ],
+          "vs_rest": {
+            "rest_count": 133,
+            "rest_n": 187,
+            "rest_pct": 71.1,
+            "diff_pp": -5.7,
+            "z": -0.81,
+            "p": 0.421,
+            "significant": false
+          }
         },
         "no_debt_hybrid": {
           "count": 40,
-          "pct": 72.7
+          "n": 55,
+          "pct": 72.7,
+          "ci95": [
+            59.8,
+            82.7
+          ],
+          "vs_rest": {
+            "rest_count": 122,
+            "rest_n": 187,
+            "rest_pct": 65.2,
+            "diff_pp": 7.5,
+            "z": 1.04,
+            "p": 0.299,
+            "significant": false
+          }
         },
         "pure_equity": {
           "count": 31,
-          "pct": 56.4
+          "n": 55,
+          "pct": 56.4,
+          "ci95": [
+            43.3,
+            68.6
+          ],
+          "vs_rest": {
+            "rest_count": 86,
+            "rest_n": 187,
+            "rest_pct": 46.0,
+            "diff_pp": 10.4,
+            "z": 1.35,
+            "p": 0.176,
+            "significant": false
+          }
         },
         "holds_ppfas": {
           "count": 31,
-          "pct": 56.4
+          "n": 55,
+          "pct": 56.4,
+          "ci95": [
+            43.3,
+            68.6
+          ],
+          "vs_rest": {
+            "rest_count": 101,
+            "rest_n": 187,
+            "rest_pct": 54.0,
+            "diff_pp": 2.4,
+            "z": 0.31,
+            "p": 0.758,
+            "significant": false
+          }
         },
         "no_global_even_excl_ppfas": {
           "count": 21,
-          "pct": 38.2
+          "n": 55,
+          "pct": 38.2,
+          "ci95": [
+            26.5,
+            51.4
+          ],
+          "vs_rest": {
+            "rest_count": 75,
+            "rest_n": 187,
+            "rest_pct": 40.1,
+            "diff_pp": -1.9,
+            "z": -0.26,
+            "p": 0.798,
+            "significant": false
+          }
         },
         "mentions_agent_or_regular": {
           "count": 4,
-          "pct": 7.3
+          "n": 55,
+          "pct": 7.3,
+          "ci95": [
+            2.9,
+            17.3
+          ],
+          "vs_rest": {
+            "rest_count": 6,
+            "rest_n": 187,
+            "rest_pct": 3.2,
+            "diff_pp": 4.1,
+            "z": 1.33,
+            "p": 0.183,
+            "significant": false
+          }
         }
       },
       "redundant_buckets": [
@@ -262,6 +513,197 @@
         "min": 500000,
         "median": 1798000,
         "max": 7700000
+      }
+    },
+    "rest": {
+      "n": 187,
+      "avg_funds": 4.16,
+      "median_funds": 4,
+      "max_funds": 12,
+      "fund_count_buckets": [
+        {
+          "label": "2-3 funds",
+          "count": 79,
+          "pct": 42.2
+        },
+        {
+          "label": "4-5 funds",
+          "count": 71,
+          "pct": 38.0
+        },
+        {
+          "label": "6-7 funds",
+          "count": 24,
+          "pct": 12.8
+        },
+        {
+          "label": "8+ funds",
+          "count": 13,
+          "pct": 7.0
+        }
+      ],
+      "flags": {
+        "ge_5_funds": {
+          "count": 62,
+          "n": 187,
+          "pct": 33.2,
+          "ci95": [
+            26.8,
+            40.2
+          ]
+        },
+        "ge_6_funds": {
+          "count": 37,
+          "n": 187,
+          "pct": 19.8,
+          "ci95": [
+            14.7,
+            26.1
+          ]
+        },
+        "same_bucket_overlap": {
+          "count": 81,
+          "n": 187,
+          "pct": 43.3,
+          "ci95": [
+            36.4,
+            50.5
+          ]
+        },
+        "large_plus_flexi": {
+          "count": 67,
+          "n": 187,
+          "pct": 35.8,
+          "ci95": [
+            29.3,
+            42.9
+          ]
+        },
+        "any_structural_overlap": {
+          "count": 119,
+          "n": 187,
+          "pct": 63.6,
+          "ci95": [
+            56.5,
+            70.2
+          ]
+        },
+        "mid_small_heavy": {
+          "count": 75,
+          "n": 187,
+          "pct": 40.1,
+          "ci95": [
+            33.3,
+            47.3
+          ]
+        },
+        "no_global": {
+          "count": 168,
+          "n": 187,
+          "pct": 89.8,
+          "ci95": [
+            84.7,
+            93.4
+          ]
+        },
+        "no_gold_silver": {
+          "count": 133,
+          "n": 187,
+          "pct": 71.1,
+          "ci95": [
+            64.3,
+            77.1
+          ]
+        },
+        "no_debt_hybrid": {
+          "count": 122,
+          "n": 187,
+          "pct": 65.2,
+          "ci95": [
+            58.2,
+            71.7
+          ]
+        },
+        "pure_equity": {
+          "count": 86,
+          "n": 187,
+          "pct": 46.0,
+          "ci95": [
+            39.0,
+            53.1
+          ]
+        },
+        "holds_ppfas": {
+          "count": 101,
+          "n": 187,
+          "pct": 54.0,
+          "ci95": [
+            46.9,
+            61.0
+          ]
+        },
+        "no_global_even_excl_ppfas": {
+          "count": 75,
+          "n": 187,
+          "pct": 40.1,
+          "ci95": [
+            33.3,
+            47.3
+          ]
+        },
+        "mentions_agent_or_regular": {
+          "count": 6,
+          "n": 187,
+          "pct": 3.2,
+          "ci95": [
+            1.5,
+            6.8
+          ]
+        }
+      },
+      "redundant_buckets": [
+        {
+          "bucket": "flexi_multi",
+          "label": "Flexi / Multi / Value / ELSS",
+          "count": 41,
+          "pct": 21.9
+        },
+        {
+          "bucket": "small_cap",
+          "label": "Small Cap",
+          "count": 24,
+          "pct": 12.8
+        },
+        {
+          "bucket": "mid_cap",
+          "label": "Mid Cap",
+          "count": 22,
+          "pct": 11.8
+        },
+        {
+          "bucket": "large_index",
+          "label": "Large Cap & Broad Index",
+          "count": 22,
+          "pct": 11.8
+        },
+        {
+          "bucket": "sectoral_thematic",
+          "label": "Sectoral / Thematic / Factor",
+          "count": 1,
+          "pct": 0.5
+        }
+      ],
+      "sip_stats": {
+        "count": 62,
+        "min": 1000,
+        "median": 10000.0,
+        "max": 24300
+      },
+      "corpus_stats": {
+        "count": 4,
+        "min": 134000,
+        "median": 175000.0,
+        "max": 239000
       }
     }
   },
@@ -1006,58 +1448,281 @@
   "platforms": [
     {
       "name": "Groww",
-      "count": 81,
-      "pct": 8.9
+      "group": "DIY platform",
+      "posts": 81,
+      "comments": 95,
+      "total": 176,
+      "threads": 122,
+      "examples": [
+        {
+          "date": "2026-12-16",
+          "snippet": "ng dark patterns, extra charge for withdrawal etc. what if shoonya does similar things as groww has done.",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yl8rtv/_/19u78ib58vsit/"
+        },
+        {
+          "date": "2026-12-15",
+          "snippet": "Groww really did a good job this year. They made it feel like a celebration. The only report card, adults should care and flex about.",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yl8j2f/_/19u5jlkablfqd/"
+        },
+        {
+          "date": "2026-12-15",
+          "snippet": "I use Groww in SOA mode and works perfectly",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yla6ci/_/19u5ij9d6ql6t/"
+        }
+      ]
     },
     {
-      "name": "Zerodha Coin",
-      "count": 38,
-      "pct": 4.2
+      "name": "Zerodha / Coin",
+      "group": "DIY platform",
+      "posts": 31,
+      "comments": 61,
+      "total": 92,
+      "threads": 66,
+      "examples": [
+        {
+          "date": "2026-12-15",
+          "snippet": "Even zerodha also offers direct MF only",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yl8rtv/_/19u62cgx2eyw0/"
+        },
+        {
+          "date": "2026-12-15",
+          "snippet": "Move to Zerodha",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yl8rtv/_/19u6028pnkh0j/"
+        },
+        {
+          "date": "2026-12-15",
+          "snippet": "e funds if you are planning for retirement. best is to stick to renowned platforms like Zerodha Coin or of that grade. No fancy stuff just buy funds. While SEBI is encouraging to opt for Direct these platforms cheating by these tricks.",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yl8rtv/_/19u5x8gfb259h/"
+        }
+      ]
     },
     {
       "name": "INDmoney",
-      "count": 19,
-      "pct": 2.1
+      "group": "DIY platform",
+      "posts": 21,
+      "comments": 66,
+      "total": 87,
+      "threads": 50,
+      "examples": [
+        {
+          "date": "2026-12-16",
+          "snippet": "tch their previously bought from external channels their regular plans to direct plans on INDmoney. However few who find value in the multiple features of Pro - do switch to Pro plan.",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yl8rtv/_/19u74ccfx8ch1/"
+        },
+        {
+          "date": "2026-12-15",
+          "snippet": "My name is Ashish Kashyap (Founder of INDmoney). Just wanted to clarify a couple of things here, since I think it's important to have the complete context. **1. On the issue of INDpro plan :** As you can see in the first screenshot : Link…",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yl8rtv/_/19u6aff9fzcps/"
+        },
+        {
+          "date": "2026-12-12",
+          "snippet": "ual funds (index fund investing like nifty 50, nifty next50 etc) via platforms like Kite, IndMoney. For global investment (ETFs) you could try IBKR. May feel a bit complex (bcz you would need to understand how to get USDs to invest there)…",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yij06p/_/19u046i72ifgg/"
+        }
+      ]
     },
     {
       "name": "MF Central",
-      "count": 11,
-      "pct": 1.2
-    },
-    {
-      "name": "Kuvera",
-      "count": 6,
-      "pct": 0.7
-    },
-    {
-      "name": "Paytm Money",
-      "count": 4,
-      "pct": 0.4
-    },
-    {
-      "name": "NJ Wealth (Distributor)",
-      "count": 3,
-      "pct": 0.3
+      "group": "DIY platform",
+      "posts": 11,
+      "comments": 41,
+      "total": 52,
+      "threads": 28,
+      "examples": [
+        {
+          "date": "2026-12-15",
+          "snippet": "reviously there was direct and regular , but then they suddenly stopped direct Either do mfcentral or directly from amc website",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yl8rtv/_/19u63xla46f4z/"
+        },
+        {
+          "date": "2026-12-15",
+          "snippet": "\\+1 to MFCentral",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yl8rtv/_/19u5kqr475hcx/"
+        },
+        {
+          "date": "2026-12-15",
+          "snippet": "I entirely ditched these 3rd platform apps. I have been investing directly through mfcentral. It has it's own quirks but very manageable",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yl8rtv/_/19u5iwj81xvdv/"
+        }
+      ]
     },
     {
       "name": "ET Money",
-      "count": 2,
-      "pct": 0.2
+      "group": "DIY platform",
+      "posts": 2,
+      "comments": 20,
+      "total": 22,
+      "threads": 17,
+      "examples": [
+        {
+          "date": "2026-12-15",
+          "snippet": "ETMoney is another such platform. Better to invest directly from the AMC's website.",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yl8rtv/_/19u59m04laxpg/"
+        },
+        {
+          "date": "2026-11-28",
+          "snippet": "you want to cut the clutter of your portfolio you may want to refer to the below post: [ET Money Blog: How to Declutter Your Portfolio](",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1y7kv2j/_/19tbjac3srjj7/"
+        },
+        {
+          "date": "2026-11-24",
+          "snippet": "re-better-off-avoiding-sector-funds.aspx) * [How to Declutter Your Portfolio]( * [**Checklist for Self-reviewing Your Long-Term Mutual Fund Portfolio**](",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1y4a463/_/19t4aafzw0b1d/"
+        }
+      ]
     },
     {
-      "name": "Dezerv",
-      "count": 1,
-      "pct": 0.1
+      "name": "Kuvera",
+      "group": "DIY platform",
+      "posts": 6,
+      "comments": 11,
+      "total": 17,
+      "threads": 15,
+      "examples": [
+        {
+          "date": "2026-12-02",
+          "snippet": "tuitive enough for me. Is there a chance you could import these investments into Groww or Kuvera, or something similar, and share a screenshot? This will help others better understand your portfolio. You can continue investing through your…",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yax6g2/_/19timpnbs59y8/"
+        },
+        {
+          "date": "2026-11-30",
+          "snippet": "ay SoA is better than demat one way or the other and for the freedom I do agree but after Kuvera nothing remains to track/invest/look-at all the funds at once (and I've already said in my post that I've tried MFC and MFU both). That's why…",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1y8yefr/_/19tfaxo6g4yxt/"
+        },
+        {
+          "date": "2026-11-24",
+          "snippet": "MFCentral, Kuvera, Groww anything..",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1y42c4l/_/19t3okpp6um6b/"
+        }
+      ]
+    },
+    {
+      "name": "Paytm Money",
+      "group": "DIY platform",
+      "posts": 4,
+      "comments": 11,
+      "total": 15,
+      "threads": 9,
+      "examples": [
+        {
+          "date": "2026-11-19",
+          "snippet": "Paytm Money has all direct mutual funds. In my case, I used my bank app (Axis) for my mutual funds in the beginning. Realized that all of them are regular funds and they dont have the option of direct funds. After a certain time, I…",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1y02ku8/_/19svepsxvucis/"
+        },
+        {
+          "date": "2026-10-11",
+          "snippet": "Paytm Money",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1x2wzxh/_/pf700ge/"
+        },
+        {
+          "date": "2026-10-09",
+          "snippet": "There are many platforms, you can choose any, I personally use Paytm Money as that is where I had started from. They have Weekly SIP options as well & also provide Demat services now. Though you can use Upstox or any other broker which you…",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1x0mxdh/_/perj4bh/"
+        }
+      ]
     },
     {
       "name": "PowerUp Money",
-      "count": 1,
-      "pct": 0.1
+      "group": "Advisory / wealth peer",
+      "posts": 1,
+      "comments": 9,
+      "total": 10,
+      "threads": 5,
+      "examples": [
+        {
+          "date": "2026-11-28",
+          "snippet": "Yeah this is kind of too much. And coming from something like PowerUp is crazy. The Infinite service charges percentage of portfolio - with such a big portfolio this is daylight robbery for this person. They would be just well of with self…",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1y7kv2j/_/19tbuevvu5xnl/"
+        },
+        {
+          "date": "2026-11-28",
+          "snippet": "PowerUp money",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1y7kv2j/_/19tbsz91nclnp/"
+        },
+        {
+          "date": "2026-11-25",
+          "snippet": "Ind money, PowerUp Money",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1y42c4l/_/19t63adcw2u9s/"
+        }
+      ]
+    },
+    {
+      "name": "NJ Wealth",
+      "group": "Traditional distributor",
+      "posts": 3,
+      "comments": 0,
+      "total": 3,
+      "threads": 3,
+      "examples": []
+    },
+    {
+      "name": "Dezerv",
+      "group": "Advisory / wealth peer",
+      "posts": 1,
+      "comments": 0,
+      "total": 1,
+      "threads": 1,
+      "examples": []
+    },
+    {
+      "name": "Scripbox",
+      "group": "Advisory / wealth peer",
+      "posts": 0,
+      "comments": 1,
+      "total": 1,
+      "threads": 1,
+      "examples": [
+        {
+          "date": "2026-12-07",
+          "snippet": "ans. I find it easier than investing directly with AMCs, never faced any issues. Phonepe, scripbox sell regular plans so I avoid them. One nuance is zerodha holds your funds in demat form, which is easier to manage in case of demise. With…",
+          "url": "https://www.reddit.com/r/mutualfunds/comments/1yee1ap/_/19trads0t9n34/"
+        }
+      ]
+    },
+    {
+      "name": "Fisdom",
+      "group": "Advisory / wealth peer",
+      "posts": 0,
+      "comments": 0,
+      "total": 0,
+      "threads": 0,
+      "examples": []
+    },
+    {
+      "name": "1 Finance",
+      "group": "Advisory / wealth peer",
+      "posts": 0,
+      "comments": 0,
+      "total": 0,
+      "threads": 0,
+      "examples": []
+    },
+    {
+      "name": "Wealthy (app)",
+      "group": "Advisory / wealth peer",
+      "posts": 0,
+      "comments": 0,
+      "total": 0,
+      "threads": 0,
+      "examples": []
+    },
+    {
+      "name": "Bekifaayati",
+      "group": "Zomint founder's content brand",
+      "posts": 0,
+      "comments": 0,
+      "total": 0,
+      "threads": 0,
+      "examples": []
     },
     {
       "name": "Zomint",
-      "count": 0,
-      "pct": 0.0
+      "group": "Zomint",
+      "posts": 0,
+      "comments": 0,
+      "total": 0,
+      "threads": 0,
+      "examples": []
     }
   ],
   "advisor_ledger": [

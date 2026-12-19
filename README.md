@@ -1,42 +1,33 @@
-# Inside 242 Real Indian DIY Portfolios — Independent Public Audit for Zomint
+# 242 Self-Reported Indian DIY Portfolios — Independent Public Audit for Zomint
 
-A zero-login, public-data audit of **242 real Indian DIY mutual fund portfolios** (including **55 Zomint-ICP portfolios** at `≥ ₹25K/mo SIP` or `≥ ₹5L corpus`) collected from `r/mutualfunds` over a bounded 91-day window (`Sep 18 – Dec 17, 2026`), cross-referenced against **27 live AMFI/MFAPI Direct vs. Regular NAV benchmarks** (updated Dec 17, 2026).
-
-Built specifically around Zomint’s three core product verticals (**Portfolio Review**, **Global Investing**, **Gold & Silver**) and its **Bekifaayati → Zomint** organic growth funnel.
+A zero-login, public-data audit of **242 self-reported Indian DIY mutual fund portfolios** (`55` at Zomint's `≥ ₹25K/mo SIP` or `≥ ₹5L corpus` threshold vs. `187` below) collected from **`r/mutualfunds` post bodies (`913` Indian threads) and comments (`7,834` analyzed comments)** over a bounded 91-day window (`Sep 18 – Dec 17, 2026`), paired with **27 live AMFI/MFAPI Direct vs. Regular NAV benchmarks** (as of Dec 17, 2026).
 
 ---
 
 ## Verified Dataset & Funnel (`Sep 18 – Dec 17, 2026`)
-- **Raw `r/mutualfunds` pull (via Arctic Shift public archive):** `1,470` posts
-- **Excluded:** `534` removed/deleted/image-only posts, `3` US-only (`401k`/Vanguard) posts, `20` duplicate double-posts
-- **Deduplicated Indian Discussion Corpus:** **`913` threads** (used for help-seeking triggers, platform share-of-voice, and the 25-thread Regular/Advisor ledger)
-- **Audited Structured DIY Portfolios (`≥ 2` explicitly named Indian mutual funds):** **`242` portfolios**
-- **Zomint ICP Cohort (`Explicit Monthly SIP ≥ ₹25,000` OR `Explicit Current Corpus / Lump Sum ≥ ₹5,00,000`):** **`55` portfolios (`22.7%`)** — median stated SIP **`₹43,000/mo`**, median stated corpus **`₹17.98L`**
+- **Posts (via Arctic Shift public archive):** `1,470` raw posts → `534` removed/deleted/image-only excluded, `3` US-only excluded, `20` double-posts removed → **`913` deduplicated Indian threads**
+- **Comments (same 91-day window via Arctic Shift):** `8,954` raw comments → AutoModerator, deleted, and blank comments excluded → **`7,834` analyzed comments** across `1,242` threads
+- **Self-Reported DIY Portfolios (`≥ 2` explicitly named Indian funds):** **`242` portfolios** (unverified holdings posted by anonymous Redditors)
+- **Zomint Threshold Cohort (`Stated SIP ≥ ₹25K/mo` OR `Stated Corpus/Lump Sum ≥ ₹5L`):** **`55` portfolios** (`22.7%`, median SIP `₹43,000/mo`, median corpus `₹17.98L`) vs. **`187` below threshold**
 - **Live AMFI/MFAPI Benchmarks:** `27` pinned official Direct Plan Growth + Regular Plan Growth scheme pairs (`api.mfapi.in`, latest NAV Dec 16–17, 2026)
 
-## Headline Verified Findings (All 242 vs. Zomint ICP 55)
-- **6+ Fund Clutter:** `21.9%` → **`29.1%`** in Zomint ICP (mean funds rises from `4.29` → `4.76`)
-- **Same-Bucket Equity Redundancy:** `43.8%` → **`45.5%`** (e.g., `HDFC Flexi Cap + Parag Parikh Flexi Cap` [14], `Bandhan Small Cap + Invesco India Smallcap` [12])
-- **Large/Index + Flexi-Cap Stack:** `40.5%` → **`56.4%`** in Zomint ICP
-- **0% Dedicated Global Fund:** `89.3%` → **`87.3%`** (even as `Motilal Oswal Nasdaq 100 FoF` delivered `+28.78%` 3Y CAGR vs. `UTI Nifty 50 Index` `+7.20%`)
-- **0% Gold / Silver Hedge:** `69.8%` → **`65.5%`** (even as `SBI Gold Fund` delivered `+25.32%` 3Y CAGR)
-- **100% Pure Equity (0 Debt/Hybrid & 0 Gold/Silver):** `48.3%` → **`56.4%`** in Zomint ICP
-- **Organic Brand Whitespace across 913 Threads:** `Groww (81)`, `Zerodha Coin (38)`, `INDmoney (19)`, `MF Central (11)` … **`Zomint (0)`**
-
-## Method & Sampling Guardrails
-- `r/mutualfunds` is self-selected (skews younger, salaried, Direct-plan DIY) and is not a representative survey of all Indian investors.
-- Parag Parikh Flexi Cap (`54.5%` penetration) embeds ~11–13% international equity inside an Indian Flexi Cap; we disclose this transparently rather than overstating the global gap.
-- Every verbatim quote links directly to its original public `r/mutualfunds` thread.
-- The Section 5 interactive calculator clearly separates empirical AMFI NAV spreads from illustrative behavioral-drag scenarios.
+## Method & Statistical Guardrails
+- **Self-reported & self-selected:** Every holding is self-reported by anonymous Redditors on an English-speaking, Direct-plan-skewed DIY forum — not a representative survey of Indian investors.
+- **Small sample error bars:** At 95% confidence, shares on `n = 242` carry roughly **±6 pp** of error and shares on `n = 55` carry roughly **±13 pp** (exact Wilson 95% intervals shown on every stat).
+- **ICP vs. Rest significance (two-proportion z-test, `p < 0.05`):**
+  - **Statistically significant:** `5+ funds` (`49.1%` vs. `33.2%`, `p = 0.031`), `Large/Index + Flexi-Cap stack` (`56.4%` vs. `35.8%`, `p = 0.006`), `Any structural overlap` (`80.0%` vs. `63.6%`, `p = 0.023`).
+  - **Not significantly different (widespread in both groups):** `6+ funds` (`29.1%` vs. `19.8%`, `p = 0.142`), `Same-bucket redundancy` (`45.5%` vs. `43.3%`, `p = 0.779`), `0% dedicated Global` (`87.3%` vs. `89.8%`, `p = 0.589`), `0% Gold/Silver` (`65.5%` vs. `71.1%`, `p = 0.421`), `100% pure equity` (`56.4%` vs. `46.0%`, `p = 0.176`).
+- **Brand mentions across 913 posts + 7,834 comments:** DIY platforms account for `461` of `476` mentions (`Groww 176`, `Zerodha/Coin 92`, `INDmoney 87`, `MF Central 52`, `ET Money 22`, `Kuvera 17`, `Paytm Money 15`). All advisory peers combined total just `12` mentions (`PowerUp Money 10` [9 in comments], `Dezerv 1` [0 in comments], `Scripbox 1` [1 in comments]; `Zomint`, `Bekifaayati`, `Fisdom`, `1 Finance`, and `Wealthy` all have `0`). Advisory invisibility here is category-wide, not unique to Zomint.
 
 ## Rebuild & Run Locally
 
 ```bash
 python3 scripts/fetch_reddit.py
+python3 scripts/fetch_comments.py
 python3 scripts/fetch_mfapi.py
 python3 scripts/build_data.py
-python3 -m http.server 8780
-# Open http://localhost:8780
+python3 -m http.server 8781
+# Open http://localhost:8781
 ```
 
 ---

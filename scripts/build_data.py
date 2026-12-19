@@ -9,6 +9,7 @@ Writes:
 """
 
 import json
+import math
 import os
 import re
 import datetime
@@ -529,19 +530,54 @@ TRIGGERS = [
      re.compile(r'\b(underperform|negative\s*return|in\s*(?:the\s*)?red|losing\s*money|stop\s*(?:my\s*)?sip|pause\s*(?:my\s*)?sip|should\s*i\s*(?:exit|redeem|sell|switch|stop)|market\s*(?:crash|correction|fall|volatile|volatility)|panic)\b', re.I)),
 ]
 
+# Brand mention dictionary. Group = how the brand competes for Zomint's customer.
+# Regexes are deliberately strict (e.g. "Wealthy" only as the app/domain, not the adjective;
+# Zerodha only by name, never the bare word "coin", which also matches crypto talk).
 PLATFORMS = [
-    ("Groww", re.compile(r'\bgroww\b', re.I)),
-    ("Zerodha Coin", re.compile(r'\b(?:zerodha\s*coin|\bcoin\b|zerodha)\b', re.I)),
-    ("INDmoney", re.compile(r'\bindmoney\b', re.I)),
-    ("MF Central", re.compile(r'\bmf\s*central|\bmfcentral\b', re.I)),
-    ("ET Money", re.compile(r'\bet\s*money\b', re.I)),
-    ("Kuvera", re.compile(r'\bkuvera\b', re.I)),
-    ("Paytm Money", re.compile(r'\bpaytm\s*money\b', re.I)),
-    ("NJ Wealth (Distributor)", re.compile(r'\bnj\s*wealth\b', re.I)),
-    ("Dezerv", re.compile(r'\bdezerv\b', re.I)),
-    ("PowerUp Money", re.compile(r'\bpowerup\b', re.I)),
-    ("Zomint", re.compile(r'\bzomint\b', re.I)),
+    ("Groww", "DIY platform", re.compile(r'\bgroww\b', re.I)),
+    ("Zerodha / Coin", "DIY platform", re.compile(r'\bzerodha\b', re.I)),
+    ("INDmoney", "DIY platform", re.compile(r'\bind\s?money\b', re.I)),
+    ("MF Central", "DIY platform", re.compile(r'\bmf\s*central\b|\bmfcentral\b', re.I)),
+    ("Kuvera", "DIY platform", re.compile(r'\bkuvera\b', re.I)),
+    ("ET Money", "DIY platform", re.compile(r'\bet\s*money\b', re.I)),
+    ("Paytm Money", "DIY platform", re.compile(r'\bpaytm\s*money\b', re.I)),
+    ("Dezerv", "Advisory / wealth peer", re.compile(r'\bdezerv\b', re.I)),
+    ("Scripbox", "Advisory / wealth peer", re.compile(r'\bscripbox\b', re.I)),
+    ("PowerUp Money", "Advisory / wealth peer", re.compile(r'\bpower\s?up\s*money\b|\bpowerup\b', re.I)),
+    ("Fisdom", "Advisory / wealth peer", re.compile(r'\bfisdom\b', re.I)),
+    ("1 Finance", "Advisory / wealth peer", re.compile(r'\b1\s?finance\b|\bone\s?finance\b', re.I)),
+    ("Wealthy (app)", "Advisory / wealth peer", re.compile(r'\bwealthy\.in\b|\bwealthy\s+(?:app|partner|platform)\b', re.I)),
+    ("NJ Wealth", "Traditional distributor", re.compile(r'\bnj\s*wealth\b|\bnj\s*india\b', re.I)),
+    ("Bekifaayati", "Zomint founder's content brand", re.compile(r'\bbe\s?kifaayati\b|\bkifaayat\b', re.I)),
+    ("Zomint", "Zomint", re.compile(r'\bzomint\b', re.I)),
 ]
+
+COMMENTS_PATH = os.path.join(BASE_DIR, "data", "raw_reddit_comments.json")
+
+
+def wilson_ci(k, n, z=1.96):
+    """95% Wilson score interval for a proportion, returned in percentage points."""
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return (round(max(0.0, centre - half) * 100, 1), round(min(1.0, centre + half) * 100, 1))
+
+
+def two_prop_test(k1, n1, k2, n2):
+    """Two-sided pooled two-proportion z-test. Returns (diff_pp, z, p)."""
+    if n1 == 0 or n2 == 0:
+        return (0.0, 0.0, 1.0)
+    p1, p2 = k1 / n1, k2 / n2
+    pp = (k1 + k2) / (n1 + n2)
+    se = math.sqrt(pp * (1 - pp) * (1 / n1 + 1 / n2))
+    if se == 0:
+        return (round((p1 - p2) * 100, 1), 0.0, 1.0)
+    z = (p1 - p2) / se
+    p = math.erfc(abs(z) / math.sqrt(2))
+    return (round((p1 - p2) * 100, 1), round(z, 2), round(p, 3))
 
 
 def clean_excerpt(text: str, max_len: int = 340) -> str:
@@ -612,7 +648,10 @@ def build_cohort_stats(arr):
         "fund_count_buckets": [
             {"label": k, "count": v, "pct": pct(v, n)} for k, v in fc_buckets.items()
         ],
-        "flags": {k: {"count": v, "pct": pct(v, n)} for k, v in flags.items()},
+        "flags": {
+            k: {"count": v, "n": n, "pct": pct(v, n), "ci95": wilson_ci(v, n)}
+            for k, v in flags.items()
+        },
         "redundant_buckets": [
             {"bucket": k, "label": CATEGORY_META[k]["label"], "count": v, "pct": pct(v, n)}
             for k, v in rb_counts.most_common()
@@ -691,7 +730,7 @@ def main():
                 trigger_counts_all[tid] += 1
                 matched_triggers.append(tid)
 
-        for pname, prx in PLATFORMS:
+        for pname, _grp, prx in PLATFORMS:
             if prx.search(txt):
                 platform_counts[pname] += 1
 
@@ -931,12 +970,43 @@ def main():
         })
     trigger_summary.sort(key=lambda x: x["portfolios_count"], reverse=True)
 
-    # Platforms mentioned across 933 Indian posts
-    platform_mentions = [
-        {"name": pname, "count": platform_counts[pname], "pct": pct(platform_counts[pname], len(indian_posts))}
-        for pname, _ in PLATFORMS
+    # Brand mentions: post bodies (913 Indian threads) AND all comments in the same window
+    comments_raw = json.load(open(COMMENTS_PATH, encoding="utf-8"))["comments"]
+    comments = [
+        c for c in comments_raw
+        if (c.get("author") or "") not in ("AutoModerator", "[deleted]")
+        and (c.get("body") or "").strip() not in ("", "[removed]", "[deleted]")
     ]
-    platform_mentions.sort(key=lambda x: x["count"], reverse=True)
+    comment_threads = {c["link_id"] for c in comments if c.get("link_id")}
+    post_text_by_id = {p["id"]: (p.get("title") or "") + "\n" + (p.get("selftext") or "") for p in indian_posts}
+
+    platform_mentions = []
+    for pname, group, prx in PLATFORMS:
+        post_hits = [pid for pid, t in post_text_by_id.items() if prx.search(t)]
+        com_hits = [c for c in comments if prx.search(c["body"])]
+        threads = set(post_hits) | {c["link_id"].replace("t3_", "") for c in com_hits if c.get("link_id")}
+        examples = []
+        for c in com_hits[:3]:
+            m = prx.search(c["body"])
+            s = max(0, m.start() - 90)
+            examples.append({
+                "date": datetime.datetime.fromtimestamp(c["created_utc"], datetime.timezone.utc).strftime("%Y-%m-%d"),
+                "snippet": clean_excerpt(c["body"][s:s + 260], 240),
+                "url": f"https://www.reddit.com/r/mutualfunds/comments/{(c.get('link_id') or '').replace('t3_', '')}/_/{c['id']}/",
+            })
+        platform_mentions.append({
+            "name": pname,
+            "group": group,
+            "posts": len(post_hits),
+            "comments": len(com_hits),
+            "total": len(post_hits) + len(com_hits),
+            "threads": len(threads),
+            "examples": examples,
+        })
+    platform_mentions.sort(key=lambda x: x["total"], reverse=True)
+
+    # ICP vs rest-of-sample significance for every structural flag
+    rest_portfolios = [x for x in portfolios if not x["is_icp"]]
 
     # Full mfapi catalog for the interactive Compare & Sensitivity widget
     widget_funds = []
@@ -962,6 +1032,14 @@ def main():
 
     all_stats = build_cohort_stats(portfolios)
     icp_stats = build_cohort_stats(icp_portfolios)
+    rest_stats = build_cohort_stats(rest_portfolios)
+    for k, v in icp_stats["flags"].items():
+        r = rest_stats["flags"][k]
+        diff, z, p = two_prop_test(v["count"], v["n"], r["count"], r["n"])
+        v["vs_rest"] = {
+            "rest_count": r["count"], "rest_n": r["n"], "rest_pct": r["pct"],
+            "diff_pp": diff, "z": z, "p": p, "significant": p < 0.05,
+        }
 
     output = {
         "meta": {
@@ -981,10 +1059,15 @@ def main():
             "icp_definition": "Explicit Monthly SIP ≥ ₹25,000 OR Explicit Current Corpus / Lump Sum ≥ ₹5,00,000 (matching Zomint's published threshold)",
             "mfapi_latest_date": mf_by_canon["Bandhan Small Cap"]["direct"]["latest_date"],
             "mfapi_fund_count": len(widget_funds),
+            "raw_comments_pulled": len(comments_raw),
+            "comments_analyzed": len(comments),
+            "comment_threads": len(comment_threads),
+            "rest_portfolios": len(rest_portfolios),
         },
         "cohorts": {
             "all": all_stats,
             "icp": icp_stats,
+            "rest": rest_stats,
         },
         "category_penetration": category_penetration,
         "top_funds": top_funds,
@@ -1009,6 +1092,14 @@ def main():
     print(f"ICP stats: median_funds={icp_stats['median_funds']}, avg={icp_stats['avg_funds']}, >=6={icp_stats['flags']['ge_6_funds']}, same_bucket={icp_stats['flags']['same_bucket_overlap']}, large+flexi={icp_stats['flags']['large_plus_flexi']}, mid_small={icp_stats['flags']['mid_small_heavy']}, no_global={icp_stats['flags']['no_global']}, no_gold={icp_stats['flags']['no_gold_silver']}, pure_eq={icp_stats['flags']['pure_equity']}")
     print(f"ICP SIP median: {icp_stats['sip_stats']} | ICP Corpus median: {icp_stats['corpus_stats']}")
     print(f"Advisor/Regular ledger count: {len(advisor_ledger)}")
+    print(f"\nComments: raw {len(comments_raw)} -> analyzed {len(comments)} across {len(comment_threads)} threads")
+    print("--- BRAND MENTIONS (posts | comments | total | distinct threads) ---")
+    for b in platform_mentions:
+        print(f"  {b['name']:16s} [{b['group']:30s}] {b['posts']:4d} | {b['comments']:5d} | {b['total']:5d} | {b['threads']:4d}")
+    print("--- ICP vs REST (two-proportion z-test) ---")
+    for k, v in icp_stats["flags"].items():
+        vr = v["vs_rest"]
+        print(f"  {k:28s} ICP {v['pct']:5.1f}% [{v['ci95'][0]}-{v['ci95'][1]}] n={v['n']} | rest {vr['rest_pct']:5.1f}% n={vr['rest_n']} | diff {vr['diff_pp']:+5.1f}pp p={vr['p']} {'SIG' if vr['significant'] else ''}")
     print("\n--- TOP 10 SAME-BUCKET REDUNDANT PAIRS ---")
     for r in redundant_pairs[:10]:
         print(f"  {r['count']:3d} ({r['pct_all']:4.1f}%) [{r['category_label']}] {r['fund_a']} + {r['fund_b']}")

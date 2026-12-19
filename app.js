@@ -1,4 +1,4 @@
-/* Inside 242 Real Indian DIY Portfolios — Client Renderer for Zomint Audit */
+/* 242 Self-Reported Indian DIY Portfolios — Client Renderer for Zomint Audit */
 
 const state = {
   data: null,
@@ -129,7 +129,7 @@ function renderHeader(data) {
   document.getElementById("window-dates").textContent =
     `${fmtDate(m.window_start)} – ${fmtDate(m.window_end)}`;
   document.getElementById("window-summary").textContent =
-    `${fmtNum(m.indian_corpus_posts)} threads · ${fmtNum(m.structured_portfolios)} portfolios · ${fmtNum(m.icp_portfolios)} Zomint ICP`;
+    `${fmtNum(m.indian_corpus_posts)} posts + ${fmtNum(m.comments_analyzed)} comments · ${fmtNum(m.structured_portfolios)} self-reported portfolios`;
   document.getElementById("window-mfapi").textContent =
     `${m.mfapi_fund_count} AMFI Direct/Reg pairs · NAVs to ${fmtDate(m.mfapi_latest_date)}`;
   document.getElementById("nav-evidence-count").textContent = fmtNum(m.structured_portfolios);
@@ -141,29 +141,29 @@ function renderHeader(data) {
         <span class="sample-title">1. Full r/mutualfunds Corpus</span>
         <span class="sample-badge">${m.window_days} days</span>
       </div>
-      <div class="sample-big">${fmtNum(m.indian_corpus_posts)} threads</div>
+      <div class="sample-big">${fmtNum(m.indian_corpus_posts)} posts + ${fmtNum(m.comments_analyzed)} comments</div>
       <div class="sample-desc">
-        From <code>${fmtNum(m.raw_posts_pulled)}</code> raw posts pulled via Arctic Shift (excluded <code>${fmtNum(m.removed_or_empty_excluded)}</code> removed/image-only, <code>${m.non_indian_excluded}</code> US-only, <code>${m.duplicates_removed}</code> double-posts).
+        From <code>${fmtNum(m.raw_posts_pulled)}</code> raw posts &amp; <code>${fmtNum(m.raw_comments_pulled)}</code> raw comments via Arctic Shift (excluded <code>${fmtNum(m.removed_or_empty_excluded)}</code> removed/empty posts, <code>${m.non_indian_excluded}</code> US-only, <code>${m.duplicates_removed}</code> double-posts, plus AutoModerator/deleted comments).
       </div>
     </div>
     <div class="sample-card card-port">
       <div class="sample-card-head">
-        <span class="sample-title">2. Audited DIY Portfolios</span>
+        <span class="sample-title">2. Self-Reported DIY Portfolios</span>
         <span class="sample-badge">≥ 2 named funds</span>
       </div>
       <div class="sample-big">${fmtNum(m.structured_portfolios)} portfolios</div>
       <div class="sample-desc">
-        Personal Indian portfolios with verified fund names. Mean <strong>${all.avg_funds}</strong> funds (median <strong>${all.median_funds}</strong>, max <strong>${all.max_funds}</strong>). Median stated SIP: <strong>${fmtINRCompact(all.sip_stats.median)}/mo</strong>.
+        Unverified holdings posted by anonymous Redditors. Mean <strong>${all.avg_funds}</strong> funds (median <strong>${all.median_funds}</strong>, max <strong>${all.max_funds}</strong>). Median stated SIP: <strong>${fmtINRCompact(all.sip_stats.median)}/mo</strong> (n=${all.sip_stats.count}).
       </div>
     </div>
     <div class="sample-card card-icp">
       <div class="sample-card-head">
-        <span class="sample-title">3. Zomint ICP Cohort</span>
-        <span class="sample-badge">${m.icp_share_pct}% of portfolios</span>
+        <span class="sample-title">3. Zomint Threshold Cohort</span>
+        <span class="sample-badge">n = ${m.icp_portfolios} (${m.icp_share_pct}%)</span>
       </div>
-      <div class="sample-big">${fmtNum(m.icp_portfolios)} portfolios</div>
+      <div class="sample-big">${fmtNum(m.icp_portfolios)} vs. ${fmtNum(m.rest_portfolios)} below</div>
       <div class="sample-desc">
-        Explicit <code>SIP ≥ ₹25K/mo</code> (n=${icp.sip_stats.count}, median <strong>${fmtINRCompact(icp.sip_stats.median)}/mo</strong>) or <code>Corpus ≥ ₹5L</code> (n=${icp.corpus_stats.count}, median <strong>${fmtINRCompact(icp.corpus_stats.median)}</strong>).
+        Stated <code>SIP ≥ ₹25K/mo</code> (n=${icp.sip_stats.count}, median <strong>${fmtINRCompact(icp.sip_stats.median)}/mo</strong>) or <code>Corpus ≥ ₹5L</code> (n=${icp.corpus_stats.count}, median <strong>${fmtINRCompact(icp.corpus_stats.median)}</strong>). Small base: ~±13 pp 95% error bar.
       </div>
     </div>
   `;
@@ -172,55 +172,70 @@ function renderHeader(data) {
 /* =========================================================================
    SECTION 1: ZOMINT 3-PILLAR GAPS
    ========================================================================= */
+function fmtCI(flag) {
+  return flag?.ci95 ? `95% CI: ${flag.ci95[0]}–${flag.ci95[1]}%` : "";
+}
+
+function sigBadge(icpFlag) {
+  const vr = icpFlag?.vs_rest;
+  if (!vr) return "";
+  const sign = vr.diff_pp >= 0 ? "+" : "";
+  if (vr.significant) {
+    return `<span class="kpi-delta">★ ${sign}${vr.diff_pp} pp vs. rest (p=${vr.p})</span>`;
+  }
+  return `<span class="kpi-delta delta-neutral">${sign}${vr.diff_pp} pp vs. rest (n.s., p=${vr.p})</span>`;
+}
+
 function renderPillars(data) {
   const all = data.cohorts.all;
   const icp = data.cohorts.icp;
+  const rest = data.cohorts.rest;
   const active = state.cohort === "icp" ? icp : all;
-  const activeLabel = state.cohort === "icp" ? `Zomint ICP (n=${icp.n})` : `All Audited (n=${all.n})`;
+  const activeLabel = state.cohort === "icp" ? `Zomint threshold (n=${icp.n})` : `All self-reported (n=${all.n})`;
 
-  const dClutter = +(icp.flags.ge_6_funds.pct - all.flags.ge_6_funds.pct).toFixed(1);
-  const dLF = +(icp.flags.large_plus_flexi.pct - all.flags.large_plus_flexi.pct).toFixed(1);
-  const dGlobal = +(icp.flags.no_global.pct - all.flags.no_global.pct).toFixed(1);
-  const dPure = +(icp.flags.pure_equity.pct - all.flags.pure_equity.pct).toFixed(1);
+  const f5 = active.flags.ge_5_funds;
+  const fLF = active.flags.large_plus_flexi;
+  const fGlob = active.flags.no_global;
+  const fGold = active.flags.no_gold_silver;
 
   document.getElementById("pillar-kpis").innerHTML = `
     <article class="kpi-card kpi-alert">
       <div class="kpi-top">
-        <span class="kpi-label">6+ Fund Clutter</span>
-        <span class="kpi-delta">${dClutter >= 0 ? "+" : ""}${dClutter} pp in ICP</span>
+        <span class="kpi-label">5+ Fund Clutter</span>
+        ${sigBadge(icp.flags.ge_5_funds)}
       </div>
-      <div class="kpi-value">${active.flags.ge_6_funds.pct}%</div>
-      <div class="kpi-sub">${active.flags.ge_6_funds.count} of ${active.n} in ${activeLabel} hold 6–${active.max_funds} funds (avg ${active.avg_funds}).</div>
+      <div class="kpi-value">${f5.pct}%</div>
+      <div class="kpi-sub"><strong>${f5.count}/${f5.n}</strong> in ${activeLabel} (${fmtCI(f5)}). At 6+ funds: ${active.flags.ge_6_funds.pct}% (${active.flags.ge_6_funds.count}/${active.n}; ICP vs. rest n.s., p=${icp.flags.ge_6_funds.vs_rest.p}).</div>
       <div class="kpi-pillar-tag">→ Zomint Vertical #1: Portfolio Review</div>
     </article>
 
     <article class="kpi-card kpi-amber">
       <div class="kpi-top">
-        <span class="kpi-label">Same-Bucket Overlap</span>
-        <span class="kpi-delta">${dLF >= 0 ? "+" : ""}${dLF} pp Large+Flexi</span>
+        <span class="kpi-label">Large/Index + Flexi Stack</span>
+        ${sigBadge(icp.flags.large_plus_flexi)}
       </div>
-      <div class="kpi-value">${active.flags.same_bucket_overlap.pct}%</div>
-      <div class="kpi-sub">${active.flags.same_bucket_overlap.count}/${active.n} hold ≥2 funds in the exact same equity bucket; <strong>${active.flags.large_plus_flexi.pct}%</strong> stack Large/Index + Flexi-Cap.</div>
+      <div class="kpi-value">${fLF.pct}%</div>
+      <div class="kpi-sub"><strong>${fLF.count}/${fLF.n}</strong> (${fmtCI(fLF)}). Same-bucket redundancy: ${active.flags.same_bucket_overlap.pct}% (${active.flags.same_bucket_overlap.count}/${active.n}, n.s. vs. rest).</div>
       <div class="kpi-pillar-tag">→ Zomint Vertical #1: Portfolio Review</div>
     </article>
 
     <article class="kpi-card kpi-emerald">
       <div class="kpi-top">
         <span class="kpi-label">0% Dedicated Global</span>
-        <span class="kpi-delta delta-neutral">${dGlobal >= 0 ? "+" : ""}${dGlobal} pp in ICP</span>
+        ${sigBadge(icp.flags.no_global)}
       </div>
-      <div class="kpi-value">${active.flags.no_global.pct}%</div>
-      <div class="kpi-sub">${active.flags.no_global.count}/${active.n} hold zero dedicated international funds (even as Nasdaq 100 FoF returned +28.8% 3Y CAGR).</div>
+      <div class="kpi-value">${fGlob.pct}%</div>
+      <div class="kpi-sub"><strong>${fGlob.count}/${fGlob.n}</strong> (${fmtCI(fGlob)}). Equally absent above &amp; below threshold. (${active.flags.holds_ppfas.pct}% hold PPFAS, which embeds ~11–13% foreign equity.)</div>
       <div class="kpi-pillar-tag">→ Zomint Vertical #2: Global Investing</div>
     </article>
 
     <article class="kpi-card kpi-alert">
       <div class="kpi-top">
         <span class="kpi-label">0% Gold / Silver</span>
-        <span class="kpi-delta">${dPure >= 0 ? "+" : ""}${dPure} pp Pure Equity</span>
+        ${sigBadge(icp.flags.no_gold_silver)}
       </div>
-      <div class="kpi-value">${active.flags.no_gold_silver.pct}%</div>
-      <div class="kpi-sub">${active.flags.no_gold_silver.count}/${active.n} hold zero Gold/Silver; <strong>${active.flags.pure_equity.pct}%</strong> sit 100% pure equity (0 Debt/Hybrid &amp; 0 Gold).</div>
+      <div class="kpi-value">${fGold.pct}%</div>
+      <div class="kpi-sub"><strong>${fGold.count}/${fGold.n}</strong> (${fmtCI(fGold)}). 100% pure equity: ${active.flags.pure_equity.pct}% (${active.flags.pure_equity.count}/${active.n}; ICP vs. rest n.s., p=${icp.flags.pure_equity.vs_rest.p}).</div>
       <div class="kpi-pillar-tag">→ Zomint Vertical #3: Gold &amp; Silver</div>
     </article>
   `;
@@ -231,8 +246,8 @@ function renderPillars(data) {
       (c) => `
       <tr>
         <td><span class="cat-badge cat-${esc(c.key)}">${esc(c.short)}</span> <span style="color:var(--text-muted);font-size:12px;">${esc(c.label)}</span></td>
-        <td class="num">${c.pct_all.toFixed(1)}% <span style="color:var(--text-soft)">(${c.count_all})</span></td>
-        <td class="num col-icp">${c.pct_icp.toFixed(1)}% <span style="opacity:.75">(${c.count_icp})</span></td>
+        <td class="num">${c.pct_all.toFixed(1)}% <span style="color:var(--text-soft)">(${c.count_all}/242)</span></td>
+        <td class="num col-icp">${c.pct_icp.toFixed(1)}% <span style="opacity:.75">(${c.count_icp}/55)</span></td>
       </tr>
     `
     )
@@ -246,7 +261,7 @@ function renderPillars(data) {
         <div class="fc-row">
           <strong>${esc(b.label)}</strong>
           <div class="fc-track"><div class="fc-fill ${cls}" style="width:${Math.min(100, b.pct)}%"></div></div>
-          <span class="fc-val">${b.pct.toFixed(1)}% (${b.count})</span>
+          <span class="fc-val">${b.pct.toFixed(1)}% (${b.count}/${active.n})</span>
         </div>
       `;
     })
@@ -254,11 +269,11 @@ function renderPillars(data) {
 
   // Quick evidence filter chips
   const quickGaps = [
-    { key: "ge_6_funds", label: `Inspect 6+ Fund Portfolios (${all.flags.ge_6_funds.count})` },
-    { key: "same_bucket_overlap", label: `Same-Bucket Overlap (${all.flags.same_bucket_overlap.count})` },
-    { key: "large_plus_flexi", label: `Large + Flexi Stack (${all.flags.large_plus_flexi.count})` },
-    { key: "pure_equity", label: `100% Pure Equity (${all.flags.pure_equity.count})` },
-    { key: "mid_small_heavy", label: `Mid/Small ≥ 50% (${all.flags.mid_small_heavy.count})` },
+    { key: "ge_6_funds", label: `6+ Funds (${all.flags.ge_6_funds.count}/242)` },
+    { key: "same_bucket_overlap", label: `Same-Bucket Overlap (${all.flags.same_bucket_overlap.count}/242)` },
+    { key: "large_plus_flexi", label: `Large + Flexi Stack (${all.flags.large_plus_flexi.count}/242)` },
+    { key: "pure_equity", label: `100% Pure Equity (${all.flags.pure_equity.count}/242)` },
+    { key: "mid_small_heavy", label: `Mid/Small ≥ 50% (${all.flags.mid_small_heavy.count}/242)` },
   ];
   document.getElementById("gap-quick-filters").innerHTML = quickGaps
     .map(
@@ -272,60 +287,61 @@ function renderPillars(data) {
     });
   });
 
-  // Render Grouped Bar Chart (All vs ICP) once or update
+  // Render Grouped Bar Chart: Zomint Threshold (n=55) vs. Below Threshold (n=187)
   const ctx = document.getElementById("chart-gaps");
   if (state.charts.gaps) state.charts.gaps.destroy();
   const isNarrow = window.innerWidth < 540;
+  const gapKeys = [
+    "no_global",
+    "any_structural_overlap",
+    "no_gold_silver",
+    "large_plus_flexi",
+    "pure_equity",
+    "ge_5_funds",
+    "same_bucket_overlap",
+    "mid_small_heavy",
+    "ge_6_funds",
+  ];
+  const gapLabels = isNarrow
+    ? [
+        "0% Global Fund",
+        "★ Any Overlap",
+        "0% Gold / Silver",
+        "★ Large + Flexi",
+        "100% Pure Equity",
+        "★ 5+ Funds",
+        "Same-Bucket Dup",
+        "Mid/Small ≥ 50%",
+        "6+ Funds",
+      ]
+    : [
+        "0% Dedicated Global Fund",
+        "★ Any Structural Overlap",
+        "0% Gold / Silver Hedge",
+        "★ Large/Index + Flexi Stack",
+        "100% Pure Equity (No Buffer)",
+        "★ 5+ Funds Held",
+        "Same-Bucket Redundancy",
+        "Mid/Small/Thematic ≥ 50%",
+        "6+ Funds Held",
+      ];
+
   state.charts.gaps = new Chart(ctx, {
     type: "bar",
     data: {
-      labels: isNarrow
-        ? [
-            "0% Global Fund",
-            "0% Gold / Silver",
-            "Large + Flexi Stack",
-            "100% Pure Equity",
-            "Same-Bucket Overlap",
-            "Mid/Small ≥ 50%",
-            "6+ Funds Clutter",
-          ]
-        : [
-            "0% Dedicated Global Fund",
-            "0% Gold / Silver Hedge",
-            "Large/Index + Flexi Stack",
-            "100% Pure Equity (No Buffer)",
-            "Same-Bucket Redundancy",
-            "Mid/Small/Thematic ≥ 50%",
-            "6+ Funds (Cluttered)",
-          ],
+      labels: gapLabels,
       datasets: [
         {
-          label: `Zomint ICP (n=${icp.n})`,
-          data: [
-            icp.flags.no_global.pct,
-            icp.flags.no_gold_silver.pct,
-            icp.flags.large_plus_flexi.pct,
-            icp.flags.pure_equity.pct,
-            icp.flags.same_bucket_overlap.pct,
-            icp.flags.mid_small_heavy.pct,
-            icp.flags.ge_6_funds.pct,
-          ],
+          label: `Zomint Threshold (n=${icp.n})`,
+          data: gapKeys.map((k) => icp.flags[k].pct),
           backgroundColor: "#064e3b",
-          borderRadius: 5,
+          borderRadius: 4,
         },
         {
-          label: `All Audited DIY (n=${all.n})`,
-          data: [
-            all.flags.no_global.pct,
-            all.flags.no_gold_silver.pct,
-            all.flags.large_plus_flexi.pct,
-            all.flags.pure_equity.pct,
-            all.flags.same_bucket_overlap.pct,
-            all.flags.mid_small_heavy.pct,
-            all.flags.ge_6_funds.pct,
-          ],
+          label: `Below Threshold (n=${rest.n})`,
+          data: gapKeys.map((k) => rest.flags[k].pct),
           backgroundColor: "#94a3b8",
-          borderRadius: 5,
+          borderRadius: 4,
         },
       ],
     },
@@ -337,7 +353,11 @@ function renderPillars(data) {
         legend: { position: "top", labels: { font: { family: "Inter", size: 12, weight: "600" } } },
         tooltip: {
           callbacks: {
-            label: (c) => `${c.dataset.label}: ${c.raw}%`,
+            label: (c) => {
+              const k = gapKeys[c.dataIndex];
+              const fl = c.datasetIndex === 0 ? icp.flags[k] : rest.flags[k];
+              return `${c.dataset.label}: ${fl.pct}% (${fl.count}/${fl.n}, 95% CI ${fl.ci95[0]}–${fl.ci95[1]}%)`;
+            },
           },
         },
       },
@@ -348,7 +368,7 @@ function renderPillars(data) {
           grid: { color: "#eef2ef" },
         },
         y: {
-          ticks: { font: { family: "Inter", size: 12, weight: "600" }, color: "#0f172a" },
+          ticks: { font: { family: "Inter", size: isNarrow ? 10.5 : 11.5, weight: "600" }, color: "#0f172a" },
           grid: { display: false },
         },
       },
@@ -449,26 +469,30 @@ function renderTriggersAndLedger(data) {
     });
   });
 
-  // Platform chart
+  // Brand mentions stacked chart: Posts (913) + Comments (7,834)
   const ctx = document.getElementById("chart-platforms");
   if (state.charts.platforms) state.charts.platforms.destroy();
-  const plats = data.platforms.filter((p) => p.count > 0 || p.name === "Zomint");
+  const plats = data.platforms;
+  const diyTotal = plats.filter((p) => p.group === "DIY platform").reduce((s, p) => s + p.total, 0);
+  const advTotal = plats.filter((p) => p.group === "Advisory / wealth peer").reduce((s, p) => s + p.total, 0);
+  const allTotal = plats.reduce((s, p) => s + p.total, 0);
+
   state.charts.platforms = new Chart(ctx, {
     type: "bar",
     data: {
-      labels: plats.map((p) => p.name),
+      labels: plats.map((p) => (p.total === 0 ? `${p.name} (0)` : p.name)),
       datasets: [
         {
-          label: "Mentions across 913 threads",
-          data: plats.map((p) => p.count),
-          backgroundColor: plats.map((p) =>
-            p.name === "Zomint"
-              ? "#dc2626"
-              : p.name.includes("NJ Wealth")
-              ? "#d97706"
-              : "#064e3b"
-          ),
-          borderRadius: 5,
+          label: `Post bodies (${data.meta.indian_corpus_posts})`,
+          data: plats.map((p) => p.posts),
+          backgroundColor: "#064e3b",
+          borderRadius: 3,
+        },
+        {
+          label: `Comments (${fmtNum(data.meta.comments_analyzed)})`,
+          data: plats.map((p) => p.comments),
+          backgroundColor: "#34d399",
+          borderRadius: 3,
         },
       ],
     },
@@ -476,13 +500,30 @@ function renderTriggersAndLedger(data) {
       indexAxis: "y",
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
+      plugins: {
+        legend: { position: "top", labels: { font: { family: "Inter", size: 11.5, weight: "600" } } },
+        tooltip: {
+          callbacks: {
+            afterBody: (items) => {
+              const p = plats[items[0].dataIndex];
+              return `Total: ${p.total} (${p.posts} posts, ${p.comments} comments) · ${p.threads} distinct threads · ${p.group}`;
+            },
+          },
+        },
+      },
       scales: {
-        x: { grid: { color: "#eef2ef" }, ticks: { font: { family: "JetBrains Mono", size: 11 } } },
-        y: { grid: { display: false }, ticks: { font: { family: "Inter", size: 12, weight: "600" } } },
+        x: { stacked: true, grid: { color: "#eef2ef" }, ticks: { font: { family: "JetBrains Mono", size: 11 } } },
+        y: { stacked: true, grid: { display: false }, ticks: { font: { family: "Inter", size: 11.5, weight: "600" } } },
       },
     },
   });
+
+  const takeawayEl = document.getElementById("brand-takeaway");
+  if (takeawayEl) {
+    takeawayEl.innerHTML = `
+      <strong>Category-wide invisibility, not just Zomint:</strong> Across <code>913</code> post bodies and <code>${fmtNum(data.meta.comments_analyzed)}</code> comments, DIY platforms account for <strong>${diyTotal} of ${allTotal}</strong> brand mentions (<code>Groww: 176</code>, <code>Zerodha/Coin: 92</code>, <code>INDmoney: 87</code>). All advisory peers combined have just <strong>${advTotal}</strong> mentions — <code>PowerUp Money: 10</code> (9 in comments), <code>Dezerv: 1</code> (0 in comments), <code>Scripbox: 1</code> (1 in comments), and <code>0</code> each for <code>Zomint</code>, <code>Bekifaayati</code>, <code>Fisdom</code>, <code>1 Finance</code> and <code>Wealthy</code>.
+    `;
+  }
 
   renderAdvisorLedger(data);
 }
@@ -526,48 +567,49 @@ function renderAdvisorLedger(data) {
 function renderPlaybook(data) {
   const all = data.cohorts.all;
   const icp = data.cohorts.icp;
+  const rest = data.cohorts.rest;
 
   const hooks = [
     {
       format: "Bekifaayati YouTube Video (10–12 min)",
-      title: `We Audited 242 Real Indian DIY Portfolios: Why ₹50K/mo SIP Investors Are MORE Cluttered Than Beginners`,
-      stat: `Verified: 6+ fund clutter jumps ${all.flags.ge_6_funds.pct}% → ${icp.flags.ge_6_funds.pct}% in ₹25K+ SIP / ₹5L+ portfolios; Large+Flexi stacking jumps ${all.flags.large_plus_flexi.pct}% → ${icp.flags.large_plus_flexi.pct}%.`,
-      why: `Generic "Top 5 Funds" videos attract college students. Auditing real ₹25K–₹5L/mo portfolios makes Zomint’s exact working-family ICP pause and check their own Groww/Coin app.`,
-      cta: `CTA: "Drop your funds into our 30-sec X-Ray or book a free Zomint Portfolio Review — we clean up overlap before you add fund #7."`,
+      title: `We Audited 242 Self-Reported Indian DIY Portfolios: Why ₹25K+ SIP Investors Stack MORE Overlapping Funds`,
+      stat: `Verified (p < 0.05): 5+ funds rises ${rest.flags.ge_5_funds.pct}% (n=187) → ${icp.flags.ge_5_funds.pct}% (n=55, p=0.031); Large+Flexi stacking rises ${rest.flags.large_plus_flexi.pct}% → ${icp.flags.large_plus_flexi.pct}% (p=0.006).`,
+      why: `Generic "Top 5 Funds" videos attract college students. Auditing self-reported ₹25K–₹5L/mo portfolios makes Zomint’s exact working-family ICP pause and check their own Groww/Coin app.`,
+      cta: `CTA: "Drop your funds into our 30-sec X-Ray or book a free Zomint Portfolio Review — clean up overlap before adding fund #6."`,
     },
     {
       format: "Instagram Reel / LinkedIn Carousel",
-      title: `87% of ₹25K+ SIP DIYers Missed the #1 & #2 Performing Asset Classes of the Last 3 Years`,
-      stat: `Verified: ${icp.flags.no_global.pct}% of ICP have 0% dedicated Global & ${icp.flags.no_gold_silver.pct}% have 0% Gold/Silver — while Nasdaq 100 FoF did +28.8% 3Y CAGR & SBI Gold did +25.3% 3Y vs. Nifty 50 +7.2%.`,
-      why: `Directly sells Zomint’s Global Investing and Gold & Silver verticals using hard Dec 2026 AMFI facts instead of abstract diversification lectures.`,
+      title: `~89% of Audited DIY Portfolios Missed the #1 & #2 Performing Asset Classes of the Last 3 Years`,
+      stat: `Verified: ${all.flags.no_global.pct}% (216/242; ICP 48/55 = ${icp.flags.no_global.pct}%) have 0% dedicated Global & ${all.flags.no_gold_silver.pct}% (169/242) have 0% Gold/Silver — while Nasdaq 100 FoF did +28.8% 3Y & SBI Gold +25.3% 3Y vs. Nifty 50 +7.2%.`,
+      why: `Directly backs Zomint’s Global Investing and Gold & Silver verticals using Dec 2026 AMFI NAVs instead of generic diversification lectures.`,
       cta: `CTA: "See how Zomint builds India + Global + Gold portfolios without you tracking 10 schemes."`,
     },
     {
       format: "YouTube Short / Contrarian LinkedIn Post",
       title: `Why Everyone on Groww Suddenly Owns Bandhan Small Cap + Invesco Smallcap (And the −24% Trap Ahead)`,
-      stat: `Verified: Bandhan Small Cap is #2 most-held overall (26.4%), Invesco Smallcap +29.3% 1Y (16.9%), 12 portfolios hold BOTH together — with −22.8% to −24.2% 3Y drawdowns & 56.4% ICP 100% pure equity.`,
+      stat: `Verified: Bandhan Small Cap is #2 most-held (64/242 = 26.4%), Invesco Smallcap +29.3% 1Y (41/242 = 16.9%), 12 portfolios hold BOTH together — with −22.8% to −24.2% 3Y drawdowns & 48.3% (117/242) 100% pure equity.`,
       why: `Calls out live late-2026 recency bias by exact fund name — building instant Bekifaayati credibility with informed DIYers who didn’t notice they were herding.`,
       cta: `CTA: "Don’t wait for a −25% small-cap correction to test your asset mix — get a quarterly-monitored Zomint plan."`,
     },
     {
       format: "High-Trust Trust-Builder Video / Thread",
       title: `Direct vs. Regular Plans: When Paying a 0.65% Trail Actually Makes Sense — And When It Doesn’t`,
-      stat: `Verified: Live AMFI Regular–Direct spreads range from 0.12% (UTI Nifty 50) & 0.23% (SBI Gold) to 1.50%–1.61% (active Small Caps); 25 real threads show investors hate 50-fund agents, not fair advice.`,
-      why: `Addresses Zomint’s #1 elephant in the room head-on. Admitting when DIY Direct wins (disciplined index investors) makes Zomint’s pitch 10× more credible to families who actually need hand-holding.`,
+      stat: `Verified: Live AMFI Regular–Direct spreads range from 0.12% (UTI Nifty 50) & 0.23% (SBI Gold) to 1.50%–1.61% (active Small Caps); 25 public threads show investors leave 17–50 fund agents, not fair advice.`,
+      why: `Addresses Zomint’s #1 elephant in the room head-on. Admitting when DIY Direct wins (disciplined index investors) makes Zomint’s pitch far more credible to families who actually need hand-holding.`,
       cta: `CTA: "We show you every bps of commission upfront — and never dump 17 funds or push NFOs."`,
     },
     {
       format: "Targeted Ad / Lead-Magnet Hook (High-Ticket)",
       title: `Got a ₹10L–₹50L Bonus, Job Switch, or Bloated 11-Fund Portfolio? Stop Asking Strangers on Reddit.`,
-      stat: `Verified: 16.5% of portfolios cite Lump-Sum/STP paralysis; 25.5% of ICP cite Retirement / Home-Loan / Tax trade-offs (examples up to ₹77L corpus & ₹5L/mo SIP).`,
-      why: `Targets the exact high-intent inflection moments (job switch, windfall, home loan vs. SIP) when a DIYer realizes free crowdsourced advice can’t solve their family’s tax + goal math.`,
+      stat: `Verified: 16.5% (40/242) cite Lump-Sum/STP paralysis; 25.5% of ICP (14/55) cite Retirement / Home-Loan / Tax trade-offs (self-reported examples up to ₹77L corpus & ₹5L/mo SIP).`,
+      why: `Targets the exact high-intent inflection moments (job switch, windfall, home loan vs. SIP) when a DIYer realizes crowdsourced replies can’t solve their family’s tax + goal math.`,
       cta: `CTA: "Book a 1-on-1 Zomint Wealth Planning Session built around your exact loans, goals, and existing CAS."`,
     },
     {
       format: "0-to-1 Organic Distribution Wedge",
-      title: `Capture the 0% Share-of-Voice Whitespace Across Indian Investing Communities`,
-      stat: `Verified: Groww (81), Zerodha Coin (38), INDmoney (19) dominate 913 threads; Zomint = 0 mentions while families actively ask for trustworthy advisors.`,
-      why: `Publish an interactive quarterly "State of Indian DIY Portfolios" benchmark tool (like Section 5 below) so Bekifaayati links, newsletters, and Reddit/X discussions organically cite Zomint’s research.`,
+      title: `Win the Advisory Category on Reddit — Where ALL Wealth Brands Combined Have Just 12 of 476 Mentions`,
+      stat: `Verified (913 posts + 7,834 comments): Groww (176), Zerodha/Coin (92), INDmoney (87) own 97% of platform chatter. Advisory peers total just 12 mentions (PowerUp 10, Dezerv 1, Scripbox 1; Zomint, Fisdom, 1 Finance, Wealthy = 0).`,
+      why: `No advisory brand owns organic word-of-mouth here yet. Publishing a clean quarterly "DIY Portfolio Benchmark" + interactive X-Ray gives Bekifaayati and Redditors a concrete tool to cite.`,
       cta: `CTA: Ship the interactive "Compare Your Portfolio" lead magnet right on zomint.com/audit.`,
     },
   ];
@@ -590,17 +632,17 @@ function renderPlaybook(data) {
     {
       tag: "Landing Page Proof · Portfolio Review",
       title: "Stop Collecting Overlapping Funds",
-      body: `In our 91-day audit of 242 real Indian DIY portfolios, <strong>${all.flags.same_bucket_overlap.pct}%</strong> held duplicate funds in the exact same equity bucket — and among ₹25K+ SIP / ₹5L+ investors, <strong>${icp.flags.large_plus_flexi.pct}%</strong> stacked Large/Index + Flexi-Cap while <strong>${icp.flags.ge_6_funds.pct}%</strong> carried 6+ schemes. Zomint trims clutter to a clean, goal-mapped mix.`,
+      body: `Across 242 self-reported Indian DIY portfolios, <strong>${all.flags.same_bucket_overlap.pct}%</strong> (106/242) held duplicate funds in the same equity bucket — and among the 55 at Zomint’s ₹25K+ SIP / ₹5L+ threshold, <strong>${icp.flags.large_plus_flexi.pct}%</strong> (31/55) stacked Large/Index + Flexi-Cap and <strong>${icp.flags.ge_5_funds.pct}%</strong> (27/55) held 5+ schemes.`,
     },
     {
       tag: "Landing Page Proof · Global + Gold",
       title: "Your Portfolio Isn’t Diversified If It’s 100% Indian Equity",
-      body: `<strong>${icp.flags.no_global.pct}%</strong> of ₹25K+ SIP DIYers hold zero dedicated Global funds and <strong>${icp.flags.pure_equity.pct}%</strong> hold zero Gold, Silver, or Debt buffer — even as global tech (<code>+28.8% 3Y</code>) and gold (<code>+25.3% 3Y</code>) cushioned flat 1Y Nifty returns (<code>+0.2%</code>).`,
+      body: `<strong>${all.flags.no_global.pct}%</strong> (216/242; ICP 48/55) of self-reported DIY portfolios held zero dedicated Global funds and <strong>${all.flags.pure_equity.pct}%</strong> (117/242; ICP 31/55) held zero Gold, Silver, or Debt buffer — even as global tech (<code>+28.8% 3Y</code>) and gold (<code>+25.3% 3Y</code>) cushioned flat 1Y Nifty returns (<code>+0.2%</code>).`,
     },
     {
       tag: "Sales-Call Objection Handler · Regular vs. Direct",
       title: "The Anti-Agent MFD Standard",
-      body: `Real investors leaving traditional MFDs cite <strong>17–50 dumped funds</strong> and zero ongoing review — not transparent fees. Lead every Zomint call with the client’s exact blended AMFI spread (typically <code>0.55–0.75%</code> across core + global + gold) vs. the rupee cost of overlap, tax drag, and −24% small-cap panic exits.`,
+      body: `Redditors leaving traditional MFDs cite <strong>17–50 dumped funds</strong> and zero ongoing review — not transparent fees. Lead every Zomint call with the client’s exact blended AMFI spread (typically <code>0.55–0.75%</code> across core + global + gold) vs. the rupee cost of overlap, tax drag, and −24% small-cap panic exits.`,
     },
   ];
 
@@ -622,24 +664,25 @@ function copyExecutiveBrief() {
   if (!d) return;
   const all = d.cohorts.all;
   const icp = d.cohorts.icp;
+  const rest = d.cohorts.rest;
   const text = [
     `ZOMINT DIY PORTFOLIO AUDIT — 91-DAY PUBLIC BENCHMARK (Sep 18 – Dec 17, 2026)`,
-    `Sample: ${d.meta.indian_corpus_posts} unique Indian r/mutualfunds threads -> ${all.n} structured DIY portfolios -> ${icp.n} Zomint-ICP portfolios (SIP >= ₹25K/mo or Corpus >= ₹5L; median SIP ₹43K/mo, median corpus ₹17.98L).`,
+    `Sample: ${d.meta.indian_corpus_posts} Indian r/mutualfunds posts + ${fmtNum(d.meta.comments_analyzed)} comments -> ${all.n} self-reported DIY portfolios -> ${icp.n} at Zomint threshold (SIP >= ₹25K/mo or Corpus >= ₹5L; ~±13 pp 95% error bar) vs. ${rest.n} below.`,
     ``,
-    `KEY VERIFIED FINDINGS (All 242 vs. Zomint ICP 55):`,
-    `- 6+ Fund Clutter: ${all.flags.ge_6_funds.pct}% -> ${icp.flags.ge_6_funds.pct}% (richer DIYers get MORE cluttered)`,
-    `- Same-Bucket Equity Redundancy: ${all.flags.same_bucket_overlap.pct}% -> ${icp.flags.same_bucket_overlap.pct}%`,
-    `- Large/Index + Flexi-Cap Stack: ${all.flags.large_plus_flexi.pct}% -> ${icp.flags.large_plus_flexi.pct}%`,
-    `- 100% Pure Equity (0 Debt/Hybrid & 0 Gold/Silver): ${all.flags.pure_equity.pct}% -> ${icp.flags.pure_equity.pct}%`,
-    `- 0% Dedicated Global Fund: ${all.flags.no_global.pct}% -> ${icp.flags.no_global.pct}% (Nasdaq 100 FoF: +28.8% 3Y CAGR)`,
-    `- 0% Gold / Silver Hedge: ${all.flags.no_gold_silver.pct}% -> ${icp.flags.no_gold_silver.pct}% (SBI Gold: +25.3% 3Y CAGR)`,
-    `- Overlap/Clutter Help Trigger: 24.0% -> 34.5% in ICP; Life Goals/Tax Trigger: 19.0% -> 25.5% in ICP`,
-    `- Organic Brand Share-of-Voice: Groww (81), Zerodha Coin (38), INDmoney (19) ... Zomint (0)`,
+    `STATISTICALLY SIGNIFICANT ICP-VS-REST DIFFERENCES (two-proportion z-test, p < 0.05):`,
+    `- 5+ Funds Held: ${rest.flags.ge_5_funds.pct}% (n=187) -> ${icp.flags.ge_5_funds.pct}% (n=55, 95% CI ${icp.flags.ge_5_funds.ci95[0]}-${icp.flags.ge_5_funds.ci95[1]}%, p=${icp.flags.ge_5_funds.vs_rest.p})`,
+    `- Large/Index + Flexi-Cap Stack: ${rest.flags.large_plus_flexi.pct}% -> ${icp.flags.large_plus_flexi.pct}% (95% CI ${icp.flags.large_plus_flexi.ci95[0]}-${icp.flags.large_plus_flexi.ci95[1]}%, p=${icp.flags.large_plus_flexi.vs_rest.p})`,
+    `- Any Structural Overlap: ${rest.flags.any_structural_overlap.pct}% -> ${icp.flags.any_structural_overlap.pct}% (p=${icp.flags.any_structural_overlap.vs_rest.p})`,
     ``,
-    `TOP 3 BEKIFAAYATI -> ZOMINT HOOKS:`,
-    `1. "We Audited 242 Real Indian DIY Portfolios: Why ₹50K/mo SIP Investors Are More Cluttered Than Beginners"`,
-    `2. "87% of ₹25K+ SIP DIYers Missed the #1 & #2 Asset Classes of the Last 3 Years (Global & Gold)"`,
-    `3. "Direct vs. Regular Plans: Exact AMFI Spreads (0.12% to 1.61%) — When Guided Advice Beats DIY and When It Doesn't"`,
+    `WIDESPREAD GAPS ACROSS BOTH GROUPS (ICP vs. rest not significantly different):`,
+    `- 0% Dedicated Global Fund: ${all.flags.no_global.pct}% (216/242) | ICP ${icp.flags.no_global.pct}% (48/55)`,
+    `- 0% Gold / Silver Hedge: ${all.flags.no_gold_silver.pct}% (169/242) | ICP ${icp.flags.no_gold_silver.pct}% (36/55)`,
+    `- 100% Pure Equity: ${all.flags.pure_equity.pct}% (117/242) | ICP ${icp.flags.pure_equity.pct}% (31/55)`,
+    `- Same-Bucket Equity Redundancy: ${all.flags.same_bucket_overlap.pct}% (106/242) | ICP ${icp.flags.same_bucket_overlap.pct}% (25/55)`,
+    ``,
+    `BRAND MENTIONS (913 POSTS + ${fmtNum(d.meta.comments_analyzed)} COMMENTS):`,
+    `- DIY platforms dominate: Groww (176), Zerodha/Coin (92), INDmoney (87), MF Central (52)`,
+    `- Advisory peers combined: just 12 mentions (PowerUp Money 10, Dezerv 1, Scripbox 1; Zomint, Bekifaayati, Fisdom, 1 Finance, Wealthy = 0)`,
   ].join("\n");
 
   navigator.clipboard.writeText(text).then(
@@ -810,20 +853,20 @@ function renderWidgetOutput(data) {
   if (chosen.length >= 6) {
     flags.push({
       cls: "flag-danger",
-      text: `Clutter Alert: ${chosen.length} funds puts you in the top 21.9% most-cluttered Indian DIY portfolios (audited median: 4 funds).`,
+      text: `Clutter Alert: ${chosen.length} funds puts you in the top 21.9% (53/242) most-cluttered self-reported portfolios (median: 4 funds).`,
     });
   }
   if (dupBuckets.length) {
     const names = dupBuckets.map((b) => `${CAT_LABELS[b]} (${catCounts[b]}x)`).join(", ");
     flags.push({
       cls: "flag-danger",
-      text: `Same-Bucket Redundancy: Multiple active funds inside ${names} — matches the ${data.cohorts.icp.flags.same_bucket_overlap.pct}% redundancy issue in Zomint ICP.`,
+      text: `Same-Bucket Redundancy: Multiple active funds inside ${names} — seen in ${data.cohorts.all.flags.same_bucket_overlap.pct}% (106/242) of self-reported portfolios.`,
     });
   }
   if (hasLargeFlexi) {
     flags.push({
       cls: "flag-warn",
-      text: `Core Stacking: Large/Index + Flexi-Cap overlap — seen in ${data.cohorts.icp.flags.large_plus_flexi.pct}% of ₹25K+ SIP portfolios.`,
+      text: `Core Stacking: Large/Index + Flexi-Cap overlap — seen in ${data.cohorts.icp.flags.large_plus_flexi.pct}% (31/55) of portfolios at Zomint's threshold vs. ${data.cohorts.rest.flags.large_plus_flexi.pct}% (67/187) below it.`,
     });
   }
   if (highRiskShare >= 0.5) {
@@ -835,33 +878,33 @@ function renderWidgetOutput(data) {
   if (noGlobal) {
     flags.push({
       cls: "flag-warn",
-      text: `0% Dedicated Global Sleeve: Same gap seen in ${data.cohorts.icp.flags.no_global.pct}% of ICP DIYers (Zomint Global Investing target).`,
+      text: `0% Dedicated Global Sleeve: Same gap seen in ${data.cohorts.all.flags.no_global.pct}% (216/242) of self-reported portfolios.`,
     });
   }
   if (noGold && noDebt) {
     flags.push({
       cls: "flag-danger",
-      text: `100% Pure Equity (0% Gold/Silver & 0% Debt/Hybrid): Same unprotected structure held by ${data.cohorts.icp.flags.pure_equity.pct}% of Zomint ICP DIYers.`,
+      text: `100% Pure Equity (0% Gold/Silver & 0% Debt/Hybrid): Same unprotected structure in ${data.cohorts.all.flags.pure_equity.pct}% (117/242) of self-reported portfolios.`,
     });
   } else if (noGold) {
     flags.push({
       cls: "flag-warn",
-      text: `0% Gold / Silver Hedge: Missing in ${data.cohorts.icp.flags.no_gold_silver.pct}% of ICP portfolios.`,
+      text: `0% Gold / Silver Hedge: Missing in ${data.cohorts.all.flags.no_gold_silver.pct}% (169/242) of self-reported portfolios.`,
     });
   }
 
   if (flags.length === 0) {
     flags.push({
       cls: "flag-ok",
-      text: `Clean Structure: No same-bucket clutter, includes Global + Gold/Hybrid diversification, and sits right inside the 4–5 fund institutional sweet spot.`,
+      text: `Clean Structure: No same-bucket clutter, includes Global + Gold/Hybrid diversification, and sits right inside the 4–5 fund sweet spot.`,
     });
   }
 
   const issueCount = flags.filter((f) => f.cls !== "flag-ok").length;
   verdictEl.textContent =
     issueCount === 0
-      ? "Clean, Diversified Allocation (Beats ~85% of Audited DIYers)"
-      : `${issueCount} Structural Gap${issueCount > 1 ? "s" : ""} Detected vs. Audited Benchmark`;
+      ? "Clean, Diversified Allocation (Zero Structural Gaps Triggered)"
+      : `${issueCount} Structural Gap${issueCount > 1 ? "s" : ""} Triggered vs. 242 Self-Reported Portfolios`;
 
   metricsEl.innerHTML = `
     <div class="diag-metric">

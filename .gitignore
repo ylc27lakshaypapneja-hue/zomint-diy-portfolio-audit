@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 data/raw_reddit_posts.json
 data/raw_mfapi_cache.json
+data/raw_reddit_comments.json
