@@ -513,7 +513,7 @@ function renderTriggersAndLedger(data) {
       },
       scales: {
         x: { stacked: true, grid: { color: "#eef2ef" }, ticks: { font: { family: "JetBrains Mono", size: 11 } } },
-        y: { stacked: true, grid: { display: false }, ticks: { font: { family: "Inter", size: 11.5, weight: "600" } } },
+        y: { stacked: true, grid: { display: false }, ticks: { autoSkip: false, font: { family: "Inter", size: 11, weight: "600" } } },
       },
     },
   });
