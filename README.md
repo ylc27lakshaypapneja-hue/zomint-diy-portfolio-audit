@@ -1,6 +1,6 @@
-# 242 Self-Reported Indian DIY Portfolios — Independent Public Audit for Zomint
+# 242 of 913 r/mutualfunds Posts — Self-Reported Indian DIY Portfolios (Audit for Zomint)
 
-A zero-login, public-data audit of **242 self-reported Indian DIY mutual fund portfolios** (`55` at Zomint's `≥ ₹25K/mo SIP` or `≥ ₹5L corpus` threshold vs. `187` below) collected from **`r/mutualfunds` post bodies (`913` Indian threads) and comments (`7,834` analyzed comments)** over a bounded 91-day window (`Sep 18 – Dec 17, 2026`), paired with **27 live AMFI/MFAPI Direct vs. Regular NAV benchmarks** (as of Dec 17, 2026).
+A zero-login, public-data audit of **242 self-reported Indian DIY mutual fund portfolios** (`26.5%` of `913` Indian posts in the window; `55` at Zomint's `≥ ₹25K/mo SIP` or `≥ ₹5L corpus` threshold vs. `187` below) plus **7,834 analyzed comments** (`Sep 18 – Dec 17, 2026`), paired with **27 live AMFI/MFAPI Direct vs. Regular NAV benchmarks** (as of Dec 17, 2026).
 
 ---
 
@@ -17,7 +17,8 @@ A zero-login, public-data audit of **242 self-reported Indian DIY mutual fund po
 - **ICP vs. Rest significance (two-proportion z-test, `p < 0.05`):**
   - **Statistically significant:** `5+ funds` (`49.1%` vs. `33.2%`, `p = 0.031`), `Large/Index + Flexi-Cap stack` (`56.4%` vs. `35.8%`, `p = 0.006`), `Any structural overlap` (`80.0%` vs. `63.6%`, `p = 0.023`).
   - **Not significantly different (widespread in both groups):** `6+ funds` (`29.1%` vs. `19.8%`, `p = 0.142`), `Same-bucket redundancy` (`45.5%` vs. `43.3%`, `p = 0.779`), `0% dedicated Global` (`87.3%` vs. `89.8%`, `p = 0.589`), `0% Gold/Silver` (`65.5%` vs. `71.1%`, `p = 0.421`), `100% pure equity` (`56.4%` vs. `46.0%`, `p = 0.176`).
-- **Brand mentions across 913 posts + 7,834 comments:** DIY platforms account for `461` of `476` mentions (`Groww 176`, `Zerodha/Coin 92`, `INDmoney 87`, `MF Central 52`, `ET Money 22`, `Kuvera 17`, `Paytm Money 15`). All advisory peers combined total just `12` mentions (`PowerUp Money 10` [9 in comments], `Dezerv 1` [0 in comments], `Scripbox 1` [1 in comments]; `Zomint`, `Bekifaayati`, `Fisdom`, `1 Finance`, and `Wealthy` all have `0`). Advisory invisibility here is category-wide, not unique to Zomint.
+- **Median vs. Tails (`n = 55` ICP vs. `n = 187` below threshold):** Median fund count is **4 in both cohorts** (mean `4.76` vs. `4.16`). The divergence sits in the tails: `42.2%` (`79/187`) below threshold hold a lean 2–3 funds vs. `25.5%` (`14/55`) in the ICP, while `49.1%` of the ICP hold 5+ (`p = 0.031`) and `29.1%` hold 6+ vs. `19.8%` (`p = 0.142`, n.s.).
+- **Advisors vs. Named Advisory Brands:** `25` threads explicitly discuss advisors (`12` regular-vs-direct debate, `10` questioning/leaving a traditional MFD, `3` seeking an advisor) — yet across `913` posts + `7,834` comments, DIY platforms account for `461` of `476` brand mentions (`Groww 176`, `Zerodha/Coin 92`, `INDmoney 87`, `MF Central 52`, `ET Money 22`, `Kuvera 17`, `Paytm Money 15`), while named advisory peers total just `12` (`PowerUp Money 10` [9 in comments], `Dezerv 1` [0 in comments], `Scripbox 1` [1 in comments]; `Zomint`, `Bekifaayati`, `Fisdom`, `1 Finance`, and `Wealthy` all have `0`).
 
 ## Rebuild & Run Locally
 

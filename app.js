@@ -149,11 +149,11 @@ function renderHeader(data) {
     <div class="sample-card card-port">
       <div class="sample-card-head">
         <span class="sample-title">2. Self-Reported DIY Portfolios</span>
-        <span class="sample-badge">≥ 2 named funds</span>
+        <span class="sample-badge">26.5% of 913 posts</span>
       </div>
-      <div class="sample-big">${fmtNum(m.structured_portfolios)} portfolios</div>
+      <div class="sample-big">${fmtNum(m.structured_portfolios)} of ${fmtNum(m.indian_corpus_posts)} posts</div>
       <div class="sample-desc">
-        Unverified holdings posted by anonymous Redditors. Mean <strong>${all.avg_funds}</strong> funds (median <strong>${all.median_funds}</strong>, max <strong>${all.max_funds}</strong>). Median stated SIP: <strong>${fmtINRCompact(all.sip_stats.median)}/mo</strong> (n=${all.sip_stats.count}).
+        Only 26.5% of Indian posts listed ≥ 2 named funds (the other 73.5% are questions/discussions). Median <strong>4</strong> funds in both cohorts (mean <strong>${all.avg_funds}</strong>). Median stated SIP: <strong>${fmtINRCompact(all.sip_stats.median)}/mo</strong> (n=${all.sip_stats.count}).
       </div>
     </div>
     <div class="sample-card card-icp">
@@ -521,7 +521,7 @@ function renderTriggersAndLedger(data) {
   const takeawayEl = document.getElementById("brand-takeaway");
   if (takeawayEl) {
     takeawayEl.innerHTML = `
-      <strong>Category-wide invisibility, not just Zomint:</strong> Across <code>913</code> post bodies and <code>${fmtNum(data.meta.comments_analyzed)}</code> comments, DIY platforms account for <strong>${diyTotal} of ${allTotal}</strong> brand mentions (<code>Groww: 176</code>, <code>Zerodha/Coin: 92</code>, <code>INDmoney: 87</code>). All advisory peers combined have just <strong>${advTotal}</strong> mentions — <code>PowerUp Money: 10</code> (9 in comments), <code>Dezerv: 1</code> (0 in comments), <code>Scripbox: 1</code> (1 in comments), and <code>0</code> each for <code>Zomint</code>, <code>Bekifaayati</code>, <code>Fisdom</code>, <code>1 Finance</code> and <code>Wealthy</code>.
+      <strong>Investors debate advisors (25 threads below) — but almost never name an advisory brand:</strong> Across <code>913</code> post bodies and <code>${fmtNum(data.meta.comments_analyzed)}</code> comments, DIY platforms account for <strong>${diyTotal} of ${allTotal}</strong> brand mentions (<code>Groww: 176</code>, <code>Zerodha/Coin: 92</code>, <code>INDmoney: 87</code>). Named advisory peers total just <strong>${advTotal}</strong> mentions — <code>PowerUp Money: 10</code> (9 in comments), <code>Dezerv: 1</code> (0 in comments), <code>Scripbox: 1</code> (1 in comments), and <code>0</code> each for <code>Zomint</code>, <code>Bekifaayati</code>, <code>Fisdom</code>, <code>1 Finance</code> and <code>Wealthy</code>.
     `;
   }
 
@@ -572,8 +572,8 @@ function renderPlaybook(data) {
   const hooks = [
     {
       format: "Bekifaayati YouTube Video (10–12 min)",
-      title: `We Audited 242 Self-Reported Indian DIY Portfolios: Why ₹25K+ SIP Investors Stack MORE Overlapping Funds`,
-      stat: `Verified (p < 0.05): 5+ funds rises ${rest.flags.ge_5_funds.pct}% (n=187) → ${icp.flags.ge_5_funds.pct}% (n=55, p=0.031); Large+Flexi stacking rises ${rest.flags.large_plus_flexi.pct}% → ${icp.flags.large_plus_flexi.pct}% (p=0.006).`,
+      title: `We Audited 242 Self-Reported Indian Portfolios: Median Is 4 Funds — So Why Do ₹25K+ SIP Investors Drift Into the Cluttered Tail?`,
+      stat: `Verified (242 of 913 posts): Median is 4 in both cohorts, but lean 2–3 fund portfolios drop 42.2% (n=187) → 25.5% (n=55), 5+ funds rise 33.2% → 49.1% (p=0.031), and Large+Flexi stacking rises 35.8% → 56.4% (p=0.006).`,
       why: `Generic "Top 5 Funds" videos attract college students. Auditing self-reported ₹25K–₹5L/mo portfolios makes Zomint’s exact working-family ICP pause and check their own Groww/Coin app.`,
       cta: `CTA: "Drop your funds into our 30-sec X-Ray or book a free Zomint Portfolio Review — clean up overlap before adding fund #6."`,
     },
@@ -667,12 +667,15 @@ function copyExecutiveBrief() {
   const rest = d.cohorts.rest;
   const text = [
     `ZOMINT DIY PORTFOLIO AUDIT — 91-DAY PUBLIC BENCHMARK (Sep 18 – Dec 17, 2026)`,
-    `Sample: ${d.meta.indian_corpus_posts} Indian r/mutualfunds posts + ${fmtNum(d.meta.comments_analyzed)} comments -> ${all.n} self-reported DIY portfolios -> ${icp.n} at Zomint threshold (SIP >= ₹25K/mo or Corpus >= ₹5L; ~±13 pp 95% error bar) vs. ${rest.n} below.`,
+    `Sample: ${d.meta.indian_corpus_posts} Indian r/mutualfunds posts + ${fmtNum(d.meta.comments_analyzed)} comments -> ${all.n} of ${d.meta.indian_corpus_posts} posts (26.5%) carried a self-reported portfolio -> ${icp.n} at Zomint threshold (SIP >= ₹25K/mo or Corpus >= ₹5L; ~±13 pp 95% error bar) vs. ${rest.n} below.`,
     ``,
-    `STATISTICALLY SIGNIFICANT ICP-VS-REST DIFFERENCES (two-proportion z-test, p < 0.05):`,
-    `- 5+ Funds Held: ${rest.flags.ge_5_funds.pct}% (n=187) -> ${icp.flags.ge_5_funds.pct}% (n=55, 95% CI ${icp.flags.ge_5_funds.ci95[0]}-${icp.flags.ge_5_funds.ci95[1]}%, p=${icp.flags.ge_5_funds.vs_rest.p})`,
-    `- Large/Index + Flexi-Cap Stack: ${rest.flags.large_plus_flexi.pct}% -> ${icp.flags.large_plus_flexi.pct}% (95% CI ${icp.flags.large_plus_flexi.ci95[0]}-${icp.flags.large_plus_flexi.ci95[1]}%, p=${icp.flags.large_plus_flexi.vs_rest.p})`,
-    `- Any Structural Overlap: ${rest.flags.any_structural_overlap.pct}% -> ${icp.flags.any_structural_overlap.pct}% (p=${icp.flags.any_structural_overlap.vs_rest.p})`,
+    `MEDIAN & TAIL DIVERGENCE (ICP n=55 vs. Below Threshold n=187):`,
+    `- Median fund count is 4 in BOTH cohorts (mean 4.76 vs. 4.16). Difference is in the tails:`,
+    `- Lean 2-3 funds: 25.5% (14/55) in ICP vs. 42.2% (79/187) below threshold`,
+    `- 5+ Funds Held (p < 0.05): ${rest.flags.ge_5_funds.pct}% -> ${icp.flags.ge_5_funds.pct}% (95% CI ${icp.flags.ge_5_funds.ci95[0]}-${icp.flags.ge_5_funds.ci95[1]}%, p=${icp.flags.ge_5_funds.vs_rest.p})`,
+    `- 6+ Funds Held (n.s.): ${rest.flags.ge_6_funds.pct}% -> ${icp.flags.ge_6_funds.pct}% (p=${icp.flags.ge_6_funds.vs_rest.p})`,
+    `- Large/Index + Flexi-Cap Stack (p < 0.05): ${rest.flags.large_plus_flexi.pct}% -> ${icp.flags.large_plus_flexi.pct}% (95% CI ${icp.flags.large_plus_flexi.ci95[0]}-${icp.flags.large_plus_flexi.ci95[1]}%, p=${icp.flags.large_plus_flexi.vs_rest.p})`,
+    `- Any Structural Overlap (p < 0.05): ${rest.flags.any_structural_overlap.pct}% -> ${icp.flags.any_structural_overlap.pct}% (p=${icp.flags.any_structural_overlap.vs_rest.p})`,
     ``,
     `WIDESPREAD GAPS ACROSS BOTH GROUPS (ICP vs. rest not significantly different):`,
     `- 0% Dedicated Global Fund: ${all.flags.no_global.pct}% (216/242) | ICP ${icp.flags.no_global.pct}% (48/55)`,
