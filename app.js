@@ -380,7 +380,7 @@ function renderPillars(data) {
    SECTION 2: TOP FUNDS & REDUNDANT PAIRS
    ========================================================================= */
 function renderTopFunds(data) {
-  const arr = [...data.top_funds].slice(0, 16);
+  const arr = [...data.top_funds];
   if (state.fundSort === "count_icp") {
     arr.sort((a, b) => b.count_icp - a.count_icp || b.count_all - a.count_all);
   } else if (state.fundSort === "drawdown") {
@@ -474,7 +474,7 @@ function renderTriggersAndLedger(data) {
   if (state.charts.platforms) state.charts.platforms.destroy();
   const plats = data.platforms;
   const diyTotal = plats.filter((p) => p.group === "DIY platform").reduce((s, p) => s + p.total, 0);
-  const advTotal = plats.filter((p) => p.group === "Advisory / wealth peer").reduce((s, p) => s + p.total, 0);
+  const nonDiyTotal = plats.filter((p) => p.group !== "DIY platform").reduce((s, p) => s + p.total, 0);
   const allTotal = plats.reduce((s, p) => s + p.total, 0);
 
   state.charts.platforms = new Chart(ctx, {
@@ -521,7 +521,7 @@ function renderTriggersAndLedger(data) {
   const takeawayEl = document.getElementById("brand-takeaway");
   if (takeawayEl) {
     takeawayEl.innerHTML = `
-      <strong>Investors debate advisors (25 threads below) — but almost never name an advisory brand:</strong> Across <code>913</code> post bodies and <code>${fmtNum(data.meta.comments_analyzed)}</code> comments, DIY platforms account for <strong>${diyTotal} of ${allTotal}</strong> brand mentions (<code>Groww: 176</code>, <code>Zerodha/Coin: 92</code>, <code>INDmoney: 87</code>). Named advisory peers total just <strong>${advTotal}</strong> mentions — <code>PowerUp Money: 10</code> (9 in comments), <code>Dezerv: 1</code> (0 in comments), <code>Scripbox: 1</code> (1 in comments), and <code>0</code> each for <code>Zomint</code>, <code>Bekifaayati</code>, <code>Fisdom</code>, <code>1 Finance</code> and <code>Wealthy</code>.
+      <strong>The category conversation is happening without you (0 mentions of Zomint or Bekifaayati):</strong> Across <code>913</code> post bodies and <code>${fmtNum(data.meta.comments_analyzed)}</code> comments, DIY platforms account for <strong>${diyTotal} of ${allTotal}</strong> brand mentions (<code>Groww: 176</code>, <code>Zerodha/Coin: 92</code>, <code>INDmoney: 87</code>). All non-DIY advisory and distributor brands combined total just <strong>${nonDiyTotal} of ${allTotal} (~${((nonDiyTotal / allTotal) * 100).toFixed(1)}%)</strong> — <code>PowerUp Money: 10</code> (9 in comments), <code>NJ Wealth: 3</code>, <code>Dezerv: 1</code> (0 in comments), <code>Scripbox: 1</code> (1 in comments), and <code>0</code> each for <code>Zomint</code>, <code>Bekifaayati</code>, <code>Fisdom</code>, <code>1 Finance</code> and <code>Wealthy</code>.
     `;
   }
 
@@ -579,15 +579,15 @@ function renderPlaybook(data) {
     },
     {
       format: "Instagram Reel / LinkedIn Carousel",
-      title: `~89% of Audited DIY Portfolios Missed the #1 & #2 Performing Asset Classes of the Last 3 Years`,
-      stat: `Verified: ${all.flags.no_global.pct}% (216/242; ICP 48/55 = ${icp.flags.no_global.pct}%) have 0% dedicated Global & ${all.flags.no_gold_silver.pct}% (169/242) have 0% Gold/Silver — while Nasdaq 100 FoF did +28.8% 3Y & SBI Gold +25.3% 3Y vs. Nifty 50 +7.2%.`,
-      why: `Directly backs Zomint’s Global Investing and Gold & Silver verticals using Dec 2026 AMFI NAVs instead of generic diversification lectures.`,
+      title: `~89% of Audited DIY Portfolios Skipped Dedicated Global Funds — The One Sleeve Up +24% (1Y) and +29% (3Y)`,
+      stat: `Verified: ${all.flags.no_global.pct}% (216/242; ICP 48/55 = ${icp.flags.no_global.pct}%) have 0% dedicated Global & ${all.flags.no_gold_silver.pct}% (169/242) have 0% Gold/Silver — while Nasdaq 100 FoF did +24.2% 1Y / +28.8% 3Y and SBI Gold did +25.3% 3Y (−6.2% 1Y pullback) vs. Nifty 50 +0.2% 1Y / +7.2% 3Y.`,
+      why: `Directly backs Zomint’s Global Investing and Gold & Silver verticals using full 1Y + 3Y Dec 2026 AMFI NAVs — honest about gold's 1Y dip while showing 3Y resilience.`,
       cta: `CTA: "See how Zomint builds India + Global + Gold portfolios without you tracking 10 schemes."`,
     },
     {
       format: "YouTube Short / Contrarian LinkedIn Post",
-      title: `Why Everyone on Groww Suddenly Owns Bandhan Small Cap + Invesco Smallcap (And the −24% Trap Ahead)`,
-      stat: `Verified: Bandhan Small Cap is #2 most-held (64/242 = 26.4%), Invesco Smallcap +29.3% 1Y (41/242 = 16.9%), 12 portfolios hold BOTH together — with −22.8% to −24.2% 3Y drawdowns & 48.3% (117/242) 100% pure equity.`,
+      title: `Why Everyone on Groww Suddenly Owns Bandhan Small Cap + Invesco Smallcap (And the −19% to −31% Drawdown Reality)`,
+      stat: `Verified: Bandhan Small Cap is #2 most-held (64/242 = 26.4%), Invesco Smallcap +29.3% 1Y (41/242 = 16.9%), 12 portfolios hold BOTH together — with active small-cap 3Y drawdowns ranging −19.4% (Axis) to −30.9% (Tata) & 48.3% (117/242) 100% pure equity.`,
       why: `Calls out live late-2026 recency bias by exact fund name — building instant Bekifaayati credibility with informed DIYers who didn’t notice they were herding.`,
       cta: `CTA: "Don’t wait for a −25% small-cap correction to test your asset mix — get a quarterly-monitored Zomint plan."`,
     },
@@ -607,8 +607,8 @@ function renderPlaybook(data) {
     },
     {
       format: "0-to-1 Organic Distribution Wedge",
-      title: `Win the Advisory Category on Reddit — Where ALL Wealth Brands Combined Have Just 12 of 476 Mentions`,
-      stat: `Verified (913 posts + 7,834 comments): Groww (176), Zerodha/Coin (92), INDmoney (87) own 97% of platform chatter. Advisory peers total just 12 mentions (PowerUp 10, Dezerv 1, Scripbox 1; Zomint, Fisdom, 1 Finance, Wealthy = 0).`,
+      title: `The Category Conversation Is Happening Without You: 25 Advisor Threads, 55 ICP Portfolios, 0 Mentions of Zomint or Bekifaayati`,
+      stat: `Verified (913 posts + 7,834 comments): Groww (176), Zerodha/Coin (92), INDmoney (87) own ~97% of platform chatter. All non-DIY advisory & distributor brands total just 15 of 476 mentions (~3.2%: PowerUp 10, NJ Wealth 3, Dezerv 1, Scripbox 1; Zomint & Bekifaayati = 0).`,
       why: `No advisory brand owns organic word-of-mouth here yet. Publishing a clean quarterly "DIY Portfolio Benchmark" + interactive X-Ray gives Bekifaayati and Redditors a concrete tool to cite.`,
       cta: `CTA: Ship the interactive "Compare Your Portfolio" lead magnet right on zomint.com/audit.`,
     },
@@ -637,7 +637,7 @@ function renderPlaybook(data) {
     {
       tag: "Landing Page Proof · Global + Gold",
       title: "Your Portfolio Isn’t Diversified If It’s 100% Indian Equity",
-      body: `<strong>${all.flags.no_global.pct}%</strong> (216/242; ICP 48/55) of self-reported DIY portfolios held zero dedicated Global funds and <strong>${all.flags.pure_equity.pct}%</strong> (117/242; ICP 31/55) held zero Gold, Silver, or Debt buffer — even as global tech (<code>+28.8% 3Y</code>) and gold (<code>+25.3% 3Y</code>) cushioned flat 1Y Nifty returns (<code>+0.2%</code>).`,
+      body: `<strong>${all.flags.no_global.pct}%</strong> (216/242; ICP 48/55) of self-reported DIY portfolios held zero dedicated Global funds and <strong>${all.flags.pure_equity.pct}%</strong> (117/242; ICP 31/55) held zero Gold, Silver, or Debt buffer — even as Nasdaq 100 FoF led on both horizons (<code>+24.2% 1Y / +28.8% 3Y</code>) and SBI Gold compounded at <code>+25.3% 3Y</code> (despite a <code>−6.2% 1Y</code> pullback) while Nifty 50 sat flat at <code>+0.2% 1Y</code>.`,
     },
     {
       tag: "Sales-Call Objection Handler · Regular vs. Direct",
@@ -684,8 +684,9 @@ function copyExecutiveBrief() {
     `- Same-Bucket Equity Redundancy: ${all.flags.same_bucket_overlap.pct}% (106/242) | ICP ${icp.flags.same_bucket_overlap.pct}% (25/55)`,
     ``,
     `BRAND MENTIONS (913 POSTS + ${fmtNum(d.meta.comments_analyzed)} COMMENTS):`,
-    `- DIY platforms dominate: Groww (176), Zerodha/Coin (92), INDmoney (87), MF Central (52)`,
-    `- Advisory peers combined: just 12 mentions (PowerUp Money 10, Dezerv 1, Scripbox 1; Zomint, Bekifaayati, Fisdom, 1 Finance, Wealthy = 0)`,
+    `- The category conversation is happening without Zomint or Bekifaayati: 25 advisor threads, 55 ICP portfolios, 0 mentions of either brand.`,
+    `- DIY platforms dominate: 461 of 476 mentions — Groww (176), Zerodha/Coin (92), INDmoney (87), MF Central (52).`,
+    `- All non-DIY advisory & distributor brands combined: just 15 of 476 (~3.2%) — PowerUp Money (10), NJ Wealth (3), Dezerv (1), Scripbox (1); Zomint, Bekifaayati, Fisdom, 1 Finance, Wealthy = 0.`,
   ].join("\n");
 
   navigator.clipboard.writeText(text).then(
