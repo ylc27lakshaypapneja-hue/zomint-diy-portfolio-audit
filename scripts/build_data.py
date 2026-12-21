@@ -548,8 +548,8 @@ PLATFORMS = [
     ("1 Finance", "Advisory / wealth peer", re.compile(r'\b1\s?finance\b|\bone\s?finance\b', re.I)),
     ("Wealthy (app)", "Advisory / wealth peer", re.compile(r'\bwealthy\.in\b|\bwealthy\s+(?:app|partner|platform)\b', re.I)),
     ("NJ Wealth", "Traditional distributor", re.compile(r'\bnj\s*wealth\b|\bnj\s*india\b', re.I)),
-    ("Bekifaayati", "Zomint founder's content brand", re.compile(r'\bbe\s?kifaayati\b|\bkifaayat\b', re.I)),
-    ("Zomint", "Zomint", re.compile(r'\bzomint\b', re.I)),
+    ("Bekifaayati", "Zomint founder's content brand", re.compile(r'be[\s.-]*kifa?a?yati|kifa?a?yat', re.I)),
+    ("Zomint", "Zomint", re.compile(r'zo[\s.-]*mint(?:\.(?:com|in))?', re.I)),
 ]
 
 COMMENTS_PATH = os.path.join(BASE_DIR, "data", "raw_reddit_comments.json")
